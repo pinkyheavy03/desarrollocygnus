@@ -130,7 +130,7 @@ def mostrar_ventana_carga():
 
 
     # Versión en la esquina superior derecha
-    label_version = ctk.CTkLabel(ventana_carga, text="v9.7", font=("Comic Sans MS", 12))
+    label_version = ctk.CTkLabel(ventana_carga, text="v9.8", font=("Comic Sans MS", 12))
     label_version.place(relx=0.95, rely=0.05, anchor="ne")
         # Imagen/logo
 
@@ -1235,16 +1235,27 @@ def ent1():
 
 
     def scroll_principal(event):
-
-        canvas.yview_scroll(
-            int(-1 * (event.delta / 120)),
-            "units"
+        try:
+            canvas.yview_scroll(
+                int(-1 * (event.delta / 120)),
+                "units"
+            )
+        except Exception:
+            pass
+        
+        return "break"
+    
+    
+    widgets_scroll = [
+        canvas,
+        frame_entrega
+    ]
+    
+    for widget in widgets_scroll:
+        widget.bind(
+            "<MouseWheel>",
+            scroll_principal
         )
-
-    canvas.bind(
-        "<MouseWheel>",
-        scroll_principal
-    )
 
     label_titulo = ctk.CTkLabel(
         frame_entrega,
@@ -1664,7 +1675,33 @@ def ent1():
         lambda e: establecer_widget_activo(
             txt_pruebas_global
         )
-    )    
+    )
+    for widget in [
+        txt_incidentes_global,
+        txt_crq,
+        txt_habilitadores_global,
+        txt_temas_global,
+        txt_pruebas_global
+    ]:
+        widget.bind("<MouseWheel>", scroll_principal)
+        
+        
+    for widget in [
+        frame_cabecera,
+        frame_izquierda,
+        frame_derecha,
+        label_fecha_titulo,
+        label_fecha,
+        label_turno,
+        radio_1,
+        radio_2,
+        radio_3,
+        lbl_archivo_actual,
+        btn_nueva_entrega,
+        btn_guardar,
+        btn_abrir
+    ]:
+        widget.bind("<MouseWheel>", scroll_principal)
     
 def establecer_widget_activo(widget):
 
@@ -7791,7 +7828,34 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Amazon Aurora\n\n"
-        "📖 Aurora ofrece mayor rendimiento y disponibilidad que bases de datos tradicionales."
+
+        "📖 ¿Qué es Amazon Aurora?\n"
+        "Amazon Aurora es una base de datos relacional administrada por AWS "
+        "compatible con MySQL y PostgreSQL. Está diseñada para ofrecer "
+        "mayor rendimiento, disponibilidad y escalabilidad que las bases "
+        "de datos tradicionales.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Compatible con MySQL y PostgreSQL.\n"
+        "- Servicio totalmente administrado por AWS.\n"
+        "- Replicación automática de datos.\n"
+        "- Alta disponibilidad mediante múltiples zonas de disponibilidad.\n"
+        "- Puede escalar según las necesidades de la aplicación.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación de comercio electrónico puede utilizar Aurora "
+        "para almacenar información de clientes, pedidos e inventario "
+        "sin administrar servidores de base de datos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- DynamoDB es una base de datos NoSQL.\n"
+        "- Athena permite consultar datos usando SQL sin administrar infraestructura.\n"
+        "- EFS es un sistema de archivos compartido.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona una base de datos relacional administrada, "
+        "compatible con MySQL o PostgreSQL y optimizada por AWS, "
+        "la respuesta suele ser Amazon Aurora."
     )
 },
 
@@ -7808,7 +7872,30 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Habilitar MFA\n\n"
-        "📖 MFA agrega una capa extra de seguridad solicitando un segundo factor de autenticación."
+
+        "📖 ¿Qué es MFA?\n"
+        "Multi-Factor Authentication (MFA) agrega una capa adicional "
+        "de seguridad solicitando un segundo factor de autenticación "
+        "además de la contraseña.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Algo que conoces: contraseña.\n"
+        "- Algo que posees: dispositivo MFA o aplicación autenticadora.\n"
+        "- Reduce el riesgo de accesos no autorizados.\n"
+        "- Es especialmente importante para cuentas privilegiadas.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Aunque un atacante obtenga la contraseña de un usuario, "
+        "no podrá acceder sin el código generado por el dispositivo MFA.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Compartir contraseñas es una mala práctica de seguridad.\n"
+        "- La cuenta Root no debe utilizarse para tareas diarias.\n"
+        "- Eliminar políticas no mejora la protección de los usuarios.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Cuando AWS pregunta por una práctica recomendada de seguridad, "
+        "MFA casi siempre aparece entre las respuestas correctas."
     )
 },
 
@@ -7825,8 +7912,33 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Seguridad\n\n"
-        "📖 Los pilares incluyen Seguridad, Confiabilidad, Excelencia Operacional, "
-        "Optimización de Costos, Eficiencia de Rendimiento y Sostenibilidad."
+
+        "📖 ¿Qué es el AWS Well-Architected Framework?\n"
+        "Es un conjunto de mejores prácticas diseñado por AWS para ayudar "
+        "a construir arquitecturas seguras, eficientes, resilientes y "
+        "optimizadas en la nube.\n\n"
+
+        "📖 Pilares del Well-Architected Framework:\n"
+        "- Excelencia Operacional.\n"
+        "- Seguridad.\n"
+        "- Confiabilidad.\n"
+        "- Eficiencia del Rendimiento.\n"
+        "- Optimización de Costos.\n"
+        "- Sostenibilidad.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa que diseña una nueva aplicación en AWS puede utilizar "
+        "estos pilares para evaluar si la solución es segura, confiable "
+        "y rentable.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Marketing no es un pilar del framework.\n"
+        "- Ventas no forma parte de la arquitectura AWS.\n"
+        "- Recursos Humanos tampoco es un pilar oficial.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Aprende los seis pilares del Well-Architected Framework; "
+        "aparecen con frecuencia en el examen Practitioner."
     )
 },
 
@@ -7842,12 +7954,30 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: IAM\n\n"
-        "IAM significa Identity and Access Management.\n\n"
-        "Permite crear usuarios, grupos, roles y políticas para controlar "
-        "qué acciones pueden realizar las personas o aplicaciones.\n\n"
-        "🎯 Tip examen:\n"
-        "Permisos = IAM."
+        "✅ Respuesta correcta: AWS IAM\n\n"
+
+        "📖 ¿Qué es IAM?\n"
+        "IAM (Identity and Access Management) es el servicio que permite "
+        "administrar identidades y controlar el acceso a los recursos de AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Usuarios: identidades para personas.\n"
+        "- Grupos: conjunto de usuarios.\n"
+        "- Roles: permisos temporales para servicios o usuarios.\n"
+        "- Policies: documentos que definen permisos.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede otorgar acceso de solo lectura al equipo de "
+        "auditoría y permisos administrativos al equipo de infraestructura.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- S3 es almacenamiento de objetos.\n"
+        "- EC2 proporciona servidores virtuales.\n"
+        "- Lambda ejecuta funciones sin servidores.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona usuarios, permisos, autenticación o "
+        "autorización, normalmente la respuesta será IAM."
     )
 },
 
@@ -7863,12 +7993,31 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Groups\n\n"
-        "Los grupos permiten asignar permisos a varios usuarios "
-        "simultáneamente.\n\n"
-        "💡 Ejemplo:\n"
-        "Grupo Desarrolladores.\n"
-        "Grupo Administradores."
+        "✅ Respuesta correcta: IAM Groups\n\n"
+
+        "📖 ¿Qué son los Groups?\n"
+        "Los grupos de IAM permiten reunir varios usuarios y asignarles "
+        "los mismos permisos de manera centralizada.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Un grupo puede contener múltiples usuarios.\n"
+        "- Los permisos se asignan al grupo mediante políticas.\n"
+        "- Facilita la administración de accesos.\n"
+        "- Los usuarios heredan los permisos del grupo.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Puede existir un grupo llamado Desarrolladores con acceso a "
+        "entornos de prueba y otro grupo llamado Administradores con "
+        "permisos más amplios.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Bucket es un contenedor de objetos en S3.\n"
+        "- Cluster es un conjunto de recursos de procesamiento.\n"
+        "- Subnet es una división lógica de una red VPC.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Cuando varios usuarios necesitan exactamente los mismos permisos, "
+        "la práctica recomendada es utilizar IAM Groups."
     )
 },
 
@@ -7884,9 +8033,30 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Policy\n\n"
-        "Las políticas son documentos JSON que definen "
-        "qué acciones están permitidas o denegadas."
+        "✅ Respuesta correcta: IAM Policy\n\n"
+
+        "📖 ¿Qué es una Policy?\n"
+        "Una política de IAM es un documento JSON que define qué acciones "
+        "están permitidas o denegadas sobre recursos específicos de AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Se escriben en formato JSON.\n"
+        "- Definen permisos Allow o Deny.\n"
+        "- Pueden asociarse a usuarios, grupos o roles.\n"
+        "- Implementan el principio de mínimo privilegio.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una política puede permitir únicamente leer objetos de un bucket "
+        "S3 sin autorizar su eliminación o modificación.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Bucket pertenece a Amazon S3.\n"
+        "- AMI es una plantilla para crear instancias EC2.\n"
+        "- Snapshot es una copia de seguridad de almacenamiento.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Usuario, Grupo y Rol obtienen permisos mediante Policies. "
+        "Si preguntan dónde se definen los permisos, la respuesta será Policy."
     )
 },
 
@@ -7903,8 +8073,31 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: MFA\n\n"
-        "MFA añade una capa adicional de seguridad mediante "
-        "un código temporal."
+
+        "📖 ¿Qué es MFA?\n"
+        "Multi-Factor Authentication (MFA) es un mecanismo de seguridad "
+        "que requiere más de un método de verificación antes de permitir "
+        "el acceso a una cuenta o recurso.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Primer factor: algo que conoces (contraseña).\n"
+        "- Segundo factor: algo que tienes (token o aplicación autenticadora).\n"
+        "- Reduce significativamente el riesgo de accesos no autorizados.\n"
+        "- Es una práctica recomendada para usuarios IAM y la cuenta Root.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Después de ingresar usuario y contraseña, AWS solicita un código "
+        "temporal generado por una aplicación como Google Authenticator "
+        "o Microsoft Authenticator.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Amazon S3 es un servicio de almacenamiento de objetos.\n"
+        "- Amazon Athena permite consultar datos usando SQL.\n"
+        "- Amazon CloudFront es una red de distribución de contenido (CDN).\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona doble autenticación, verificación en dos pasos "
+        "o segunda capa de seguridad, la respuesta normalmente será MFA."
     )
 },
 
@@ -7921,8 +8114,36 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Aplicar mínimo privilegio\n\n"
-        "Cada usuario debe tener solamente los permisos "
-        "necesarios para realizar su trabajo."
+
+        "📖 ¿Qué es el principio de mínimo privilegio?\n"
+        "Consiste en otorgar únicamente los permisos necesarios para "
+        "realizar una tarea específica y nada más. Es una de las mejores "
+        "prácticas de seguridad recomendadas por AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Reduce la superficie de ataque.\n"
+        "- Limita el impacto de errores humanos.\n"
+        "- Minimiza riesgos en caso de compromiso de una cuenta.\n"
+        "- Se implementa mediante políticas IAM.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Un analista que necesita consultar información almacenada en S3 "
+        "debería recibir permisos de lectura, pero no permisos para borrar "
+        "o modificar los archivos.\n\n"
+
+        "📖 Relación con IAM:\n"
+        "- Usuarios, grupos y roles reciben permisos mediante Policies.\n"
+        "- Las Policies deben otorgar solamente los accesos requeridos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Compartir contraseñas es una mala práctica de seguridad.\n"
+        "- La cuenta Root no debe utilizarse para actividades diarias.\n"
+        "- MFA debe habilitarse, no desactivarse.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Cuando la pregunta incluya 'mejor práctica de seguridad', "
+        "'menor riesgo' o 'acceso mínimo necesario', la respuesta suele "
+        "estar relacionada con el principio de mínimo privilegio."
     )
 },
 
@@ -8222,9 +8443,34 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Object Lock\n\n"
-        "📖 Protege información crítica impidiendo modificaciones "
-        "o eliminaciones accidentales."
+        "✅ Respuesta correcta: Amazon S3 Object Lock\n\n"
+
+        "📖 ¿Qué es Object Lock?\n"
+        "Amazon S3 Object Lock permite proteger objetos contra modificaciones "
+        "o eliminaciones durante un período de retención definido. Ayuda a "
+        "cumplir requisitos regulatorios y a proteger información crítica.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Evita la eliminación accidental o malintencionada.\n"
+        "- Permite establecer períodos de retención.\n"
+        "- Soporta el modo Governance.\n"
+        "- Soporta el modo Compliance.\n"
+        "- Es útil para requisitos legales y auditorías.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una entidad financiera puede almacenar registros obligatorios por "
+        "varios años garantizando que nadie pueda modificarlos o eliminarlos "
+        "antes de la fecha establecida.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Auto Scaling aumenta o reduce recursos automáticamente.\n"
+        "- SNS es un servicio de mensajería y notificaciones.\n"
+        "- CloudFormation automatiza el aprovisionamiento de infraestructura.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de proteger datos contra eliminación, "
+        "retención obligatoria o cumplimiento normativo, la respuesta "
+        "normalmente será S3 Object Lock."
     )
 },
 
@@ -8240,8 +8486,34 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Transfer Acceleration\n\n"
-        "📖 Utiliza la red global de AWS para transferencias más rápidas."
+        "✅ Respuesta correcta: S3 Transfer Acceleration\n\n"
+
+        "📖 ¿Qué es Transfer Acceleration?\n"
+        "Es una característica de Amazon S3 que utiliza la red global de "
+        "AWS y las Edge Locations para acelerar la transferencia de datos "
+        "entre usuarios y un bucket S3.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Utiliza la infraestructura global de AWS.\n"
+        "- Reduce tiempos de carga y descarga.\n"
+        "- Beneficia especialmente a usuarios ubicados lejos de la región AWS.\n"
+        "- Funciona con buckets S3 habilitados para esta característica.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa con usuarios en varios países puede acelerar la carga "
+        "de archivos grandes hacia un bucket S3 utilizando la ubicación "
+        "de borde más cercana al usuario.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Versioning conserva versiones anteriores de objetos.\n"
+        "- IAM administra identidades y permisos.\n"
+        "- Multi-AZ es una característica de alta disponibilidad utilizada "
+        "en otros servicios como RDS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si aparecen términos como Edge Locations, transferencias globales, "
+        "cargas más rápidas o aceleración de datos en S3, piensa en "
+        "Transfer Acceleration."
     )
 },
 
@@ -8258,7 +8530,30 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: On-Demand\n\n"
-        "📖 No requiere compromisos a largo plazo."
+
+        "📖 ¿Qué es On-Demand?\n"
+        "El modelo On-Demand permite utilizar recursos de AWS y pagar "
+        "únicamente por el consumo realizado, sin compromisos a largo plazo "
+        "ni pagos anticipados.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- No requiere contratos de uno o tres años.\n"
+        "- Ofrece máxima flexibilidad.\n"
+        "- Ideal para cargas de trabajo variables.\n"
+        "- Se factura según el uso real de recursos.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una startup puede lanzar una aplicación en EC2 y pagar solamente "
+        "por las horas utilizadas sin comprometerse a una capacidad fija.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Reserved ofrece descuentos a cambio de un compromiso.\n"
+        "- Spot utiliza capacidad no utilizada con grandes descuentos.\n"
+        "- Enterprise no es un modelo de compra de capacidad de AWS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona flexibilidad, ausencia de compromiso o "
+        "pago por uso, la respuesta normalmente será On-Demand."
     )
 },
 
@@ -8275,7 +8570,31 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Reserved Instances\n\n"
-        "📖 Reducen costos comprometiendo capacidad a largo plazo."
+
+        "📖 ¿Qué son las Reserved Instances?\n"
+        "Son una opción de compra que permite obtener descuentos "
+        "significativos en comparación con On-Demand a cambio de un "
+        "compromiso de uso de uno o tres años.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Reducen costos a largo plazo.\n"
+        "- Requieren compromiso de capacidad o uso.\n"
+        "- Son ideales para cargas de trabajo predecibles.\n"
+        "- Frecuentemente aparecen en preguntas de optimización de costos.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa que ejecuta servidores las 24 horas del día durante "
+        "todo el año puede reducir considerablemente sus costos utilizando "
+        "Reserved Instances.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- CloudTrail registra actividades y llamadas API.\n"
+        "- Route 53 proporciona servicios DNS.\n"
+        "- IAM administra usuarios, roles y permisos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la carga de trabajo es estable y el objetivo es ahorrar dinero "
+        "a largo plazo, Reserved Instances suele ser la respuesta correcta."
     )
 },
 
@@ -8292,7 +8611,31 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: AWS Pricing Calculator\n\n"
-        "📖 Permite proyectar costos de infraestructura en AWS."
+
+        "📖 ¿Qué es AWS Pricing Calculator?\n"
+        "Es una herramienta que permite estimar los costos de servicios AWS "
+        "antes de implementar una solución o realizar una migración a la nube.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Permite crear estimaciones detalladas.\n"
+        "- Calcula costos de múltiples servicios.\n"
+        "- Ayuda a planificar presupuestos.\n"
+        "- Facilita comparaciones entre diferentes arquitecturas.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Antes de migrar una aplicación corporativa, un arquitecto puede "
+        "estimar cuánto costarán las instancias EC2, bases de datos, "
+        "almacenamiento y transferencia de datos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- SNS es un servicio de mensajería y notificaciones.\n"
+        "- EC2 proporciona capacidad de cómputo.\n"
+        "- CloudFront distribuye contenido mediante una CDN.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Cuando la pregunta mencione estimación, planificación de costos "
+        "o evaluación previa a una migración, la respuesta será "
+        "AWS Pricing Calculator."
     )
 },
 
@@ -8308,8 +8651,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: TCO Calculator\n\n"
-        "📖 Total Cost of Ownership ayuda a comparar costos on-premise vs AWS."
+        "✅ Respuesta correcta: AWS TCO Calculator\n\n"
+
+        "📖 ¿Qué es la TCO Calculator?\n"
+        "La AWS Total Cost of Ownership (TCO) Calculator ayuda a comparar "
+        "los costos de una infraestructura local (on-premises) con una "
+        "infraestructura equivalente en AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- TCO significa Total Cost of Ownership.\n"
+        "- Analiza costos de hardware, energía, espacio físico y mantenimiento.\n"
+        "- Ayuda a justificar proyectos de migración a la nube.\n"
+        "- Facilita la toma de decisiones financieras y tecnológicas.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa que opera servidores físicos en su centro de datos "
+        "puede comparar sus costos actuales frente al costo estimado de "
+        "migrar esas cargas de trabajo a AWS.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Athena permite consultar datos utilizando SQL.\n"
+        "- Macie ayuda a identificar datos sensibles.\n"
+        "- GuardDuty detecta amenazas y actividades sospechosas.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona análisis financiero, migración desde "
+        "infraestructura local o comparación de costos, piensa en "
+        "la AWS TCO Calculator."
     )
 },
 
@@ -8326,7 +8694,32 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: AWS Organizations\n\n"
-        "📖 Permite facturación centralizada entre varias cuentas."
+
+        "📖 ¿Qué es AWS Organizations?\n"
+        "AWS Organizations permite administrar múltiples cuentas AWS "
+        "de forma centralizada, simplificando la gobernanza, la seguridad "
+        "y la facturación.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Administración centralizada de cuentas.\n"
+        "- Facturación consolidada.\n"
+        "- Aplicación de políticas organizacionales.\n"
+        "- Separación de entornos como producción, pruebas y desarrollo.\n"
+        "- Compartición de beneficios de precios entre cuentas.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede tener cuentas separadas para desarrollo, "
+        "pruebas y producción, pero recibir una única factura consolidada.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- VPC proporciona redes privadas en AWS.\n"
+        "- CloudWatch monitorea recursos y aplicaciones.\n"
+        "- EC2 ofrece capacidad de cómputo mediante servidores virtuales.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si aparecen términos como múltiples cuentas, gobierno "
+        "centralizado o facturación consolidada, la respuesta suele ser "
+        "AWS Organizations."
     )
 },
 
@@ -8342,8 +8735,30 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: API Gateway\n\n"
-        "📖 Permite crear, publicar y proteger APIs."
+        "✅ Respuesta correcta: Amazon API Gateway\n\n"
+
+        "📖 ¿Qué es Amazon API Gateway?\n"
+        "Es un servicio administrado que permite crear, publicar, proteger "
+        "y monitorear APIs para aplicaciones modernas y arquitecturas serverless.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Publica APIs REST y HTTP.\n"
+        "- Se integra fácilmente con AWS Lambda.\n"
+        "- Permite autenticación y control de acceso.\n"
+        "- Puede gestionar miles de solicitudes por segundo.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación móvil puede enviar solicitudes a una API "
+        "publicada en API Gateway que posteriormente ejecuta funciones Lambda.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- EFS es almacenamiento compartido basado en archivos.\n"
+        "- Athena se utiliza para consultas SQL sobre datos.\n"
+        "- S3 es almacenamiento de objetos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona APIs, endpoints HTTP o integración "
+        "con Lambda, normalmente la respuesta será API Gateway."
     )
 },
 
@@ -8360,7 +8775,31 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Amazon EventBridge\n\n"
-        "📖 Permite responder automáticamente a eventos dentro de AWS."
+
+        "📖 ¿Qué es Amazon EventBridge?\n"
+        "EventBridge es un servicio de integración basado en eventos que "
+        "permite detectar cambios en AWS y ejecutar acciones automáticas "
+        "cuando ocurren determinados eventos.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Arquitectura orientada a eventos.\n"
+        "- Permite crear reglas automáticas.\n"
+        "- Puede programar tareas recurrentes.\n"
+        "- Se integra con numerosos servicios AWS.\n"
+        "- Puede activar funciones Lambda, Step Functions y otros servicios.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede programar una función Lambda para ejecutarse "
+        "cada noche y generar reportes automáticos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- CloudFront distribuye contenido mediante una CDN.\n"
+        "- Inspector analiza vulnerabilidades y seguridad.\n"
+        "- RDS proporciona bases de datos administradas.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de eventos, programación automática "
+        "o respuesta ante cambios en AWS, piensa en EventBridge."
     )
 },
 
@@ -8376,8 +8815,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Step Functions\n\n"
-        "📖 Orquesta procesos complejos entre servicios AWS."
+        "✅ Respuesta correcta: AWS Step Functions\n\n"
+
+        "📖 ¿Qué es AWS Step Functions?\n"
+        "Es un servicio de orquestación que permite coordinar múltiples "
+        "servicios AWS, especialmente funciones Lambda, dentro de flujos "
+        "de trabajo automatizados.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Coordina procesos complejos.\n"
+        "- Permite definir secuencias de pasos.\n"
+        "- Maneja errores y reintentos automáticamente.\n"
+        "- Facilita arquitecturas serverless escalables.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Un proceso de procesamiento de imágenes puede utilizar una "
+        "función para cargar archivos, otra para transformarlos y una "
+        "tercera para almacenar los resultados.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- IAM administra identidades y permisos.\n"
+        "- SQS proporciona colas de mensajes.\n"
+        "- EBS es almacenamiento en bloques para EC2.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Cuando la pregunta mencione flujos de trabajo, coordinación de "
+        "Lambda o procesos secuenciales, la respuesta suele ser "
+        "AWS Step Functions."
     )
 },
 
@@ -8394,7 +8858,30 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: AWS Fargate\n\n"
-        "📖 Ejecuta contenedores sin gestionar infraestructura."
+
+        "📖 ¿Qué es AWS Fargate?\n"
+        "AWS Fargate es un motor de cómputo serverless para contenedores "
+        "que elimina la necesidad de administrar servidores o clústeres.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Compatible con Amazon ECS y Amazon EKS.\n"
+        "- No requiere administrar instancias EC2.\n"
+        "- Escala automáticamente según la demanda.\n"
+        "- Se paga únicamente por los recursos utilizados.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede desplegar una aplicación Docker y dejar que "
+        "Fargate administre automáticamente la infraestructura subyacente.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- EC2 requiere administrar servidores virtuales.\n"
+        "- EBS proporciona almacenamiento en bloques.\n"
+        "- Athena permite ejecutar consultas SQL sobre datos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de contenedores sin gestionar servidores "
+        "o infraestructura subyacente, la respuesta normalmente será "
+        "AWS Fargate."
     )
 },
 
@@ -8411,7 +8898,33 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: No administrar servidores\n\n"
-        "📖 AWS se encarga de la infraestructura y escalabilidad."
+
+        "📖 ¿Qué es el modelo serverless?\n"
+        "Serverless es un modelo de computación donde AWS administra la "
+        "infraestructura subyacente, permitiendo que los desarrolladores "
+        "se concentren únicamente en el código y la lógica de negocio.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- No es necesario administrar servidores.\n"
+        "- AWS se encarga del aprovisionamiento y mantenimiento.\n"
+        "- Escala automáticamente según la demanda.\n"
+        "- Se paga únicamente por el uso real de recursos.\n"
+        "- Reduce la complejidad operativa.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación que utiliza AWS Lambda puede procesar miles de "
+        "solicitudes sin que el equipo tenga que administrar servidores "
+        "o capacidad adicional.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Más almacenamiento no es el objetivo principal de serverless.\n"
+        "- Las regiones AWS existen independientemente del modelo serverless.\n"
+        "- La cantidad de usuarios IAM no está relacionada con serverless.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona eliminar tareas operativas, "
+        "administración de infraestructura o escalado automático, "
+        "la respuesta suele estar relacionada con serverless."
     )
 },
 
@@ -8428,7 +8941,31 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Mantener servicios operativos durante fallos\n\n"
-        "📖 Es la capacidad de continuar prestando servicio incluso si ocurre una falla."
+
+        "📖 ¿Qué es Alta Disponibilidad?\n"
+        "La alta disponibilidad es la capacidad de un sistema para "
+        "seguir funcionando incluso cuando ocurre una falla en alguno "
+        "de sus componentes.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Reduce tiempos de interrupción.\n"
+        "- Utiliza redundancia de recursos.\n"
+        "- Frecuentemente se implementa usando múltiples Availability Zones.\n"
+        "- Mejora la experiencia de los usuarios finales.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Si una instancia EC2 falla, otra instancia ubicada en una "
+        "zona de disponibilidad diferente puede continuar atendiendo "
+        "las solicitudes de los usuarios.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Reducir almacenamiento no mejora la disponibilidad.\n"
+        "- La cantidad de usuarios no determina la disponibilidad.\n"
+        "- Los permisos IAM no están relacionados con este concepto.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Cuando aparezcan términos como redundancia, múltiples AZ o "
+        "continuidad del servicio, piensa en Alta Disponibilidad."
     )
 },
 
@@ -8445,7 +8982,32 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Diseño desacoplado\n\n"
-        "📖 Reduce dependencias entre componentes."
+
+        "📖 ¿Qué es un diseño desacoplado?\n"
+        "Es una estrategia arquitectónica que reduce las dependencias "
+        "entre componentes para que cada parte de la aplicación pueda "
+        "escalar y evolucionar de forma independiente.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Reduce el impacto de fallos en otros componentes.\n"
+        "- Facilita el escalado independiente.\n"
+        "- Mejora el mantenimiento de aplicaciones.\n"
+        "- Es una práctica recomendada por AWS.\n"
+        "- Servicios como SQS ayudan a desacoplar aplicaciones.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación web puede enviar mensajes a una cola SQS en lugar "
+        "de comunicarse directamente con otro sistema, reduciendo la "
+        "dependencia entre ambos componentes.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Un diseño monolítico suele generar más dependencias.\n"
+        "- Root Access es un concepto de seguridad.\n"
+        "- Single AZ no está relacionado con desacoplamiento.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de reducir dependencias, mejorar escalabilidad "
+        "o aumentar resiliencia, normalmente la respuesta será diseño desacoplado."
     )
 },
 
@@ -8462,7 +9024,33 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Disaster Recovery\n\n"
-        "📖 Permite recuperarse de eventos críticos o interrupciones."
+
+        "📖 ¿Qué es Disaster Recovery?\n"
+        "Disaster Recovery (DR) es un conjunto de estrategias y "
+        "procedimientos diseñados para restaurar sistemas y datos "
+        "después de una interrupción grave o desastre.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Protege aplicaciones críticas.\n"
+        "- Puede utilizar múltiples regiones AWS.\n"
+        "- Reduce tiempos de recuperación.\n"
+        "- Minimiza la pérdida de datos.\n"
+        "- Es un componente clave de la continuidad del negocio.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede replicar bases de datos y respaldos en otra "
+        "región para continuar operando si una región completa deja "
+        "de estar disponible.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- CloudFormation automatiza infraestructura.\n"
+        "- IAM Group administra usuarios y permisos.\n"
+        "- WAF protege aplicaciones web contra ataques.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si aparecen términos como recuperación ante desastres, "
+        "región secundaria o continuidad del negocio, la respuesta "
+        "suele estar relacionada con Disaster Recovery."
     )
 },
 
@@ -8479,7 +9067,35 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Fault Tolerance\n\n"
-        "📖 La aplicación continúa operando a pesar de fallos."
+
+        "📖 ¿Qué es Fault Tolerance?\n"
+        "La tolerancia a fallos es la capacidad de un sistema para "
+        "continuar operando correctamente incluso cuando uno o varios "
+        "componentes presentan fallas.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- El servicio continúa funcionando durante una falla.\n"
+        "- Utiliza componentes redundantes.\n"
+        "- Minimiza interrupciones para los usuarios.\n"
+        "- Es un concepto fundamental de arquitecturas resilientes.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación desplegada en varias Availability Zones puede "
+        "seguir atendiendo tráfico aunque una zona completa falle.\n\n"
+
+        "📖 Diferencia con Alta Disponibilidad:\n"
+        "- Alta Disponibilidad minimiza interrupciones.\n"
+        "- Fault Tolerance busca mantener la operación incluso durante fallos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Budget sirve para controlar costos.\n"
+        "- Athena permite realizar consultas SQL.\n"
+        "- Inspector realiza evaluaciones de seguridad.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta indica que la aplicación debe seguir funcionando "
+        "durante una falla sin afectar a los usuarios, piensa en "
+        "Fault Tolerance."
     )
 },
 
@@ -8496,7 +9112,39 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Confiabilidad\n\n"
-        "📖 Reliability es uno de los pilares fundamentales del framework."
+
+        "📖 ¿Qué es el pilar de Confiabilidad?\n"
+        "Confiabilidad (Reliability) es uno de los seis pilares del "
+        "AWS Well-Architected Framework y se enfoca en que los sistemas "
+        "funcionen correctamente y puedan recuperarse ante fallos.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Recuperación automática ante fallos.\n"
+        "- Escalabilidad de los recursos.\n"
+        "- Pruebas y monitoreo continuo.\n"
+        "- Capacidad de adaptación ante cambios de demanda.\n\n"
+
+        "📖 Los seis pilares del Well-Architected Framework:\n"
+        "- Excelencia Operacional.\n"
+        "- Seguridad.\n"
+        "- Confiabilidad.\n"
+        "- Eficiencia del Rendimiento.\n"
+        "- Optimización de Costos.\n"
+        "- Sostenibilidad.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación desplegada en múltiples Availability Zones "
+        "mejora su confiabilidad al poder recuperarse rápidamente "
+        "ante una falla de infraestructura.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Marketing no es un pilar oficial.\n"
+        "- Ventas no forma parte del framework.\n"
+        "- Diseño Gráfico no está relacionado con arquitectura AWS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Memoriza los seis pilares del Well-Architected Framework; "
+        "AWS suele evaluarlos con frecuencia en el examen Practitioner."
     )
 },
 
@@ -8711,7 +9359,33 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Amazon GuardDuty\n\n"
-        "📖 Servicio de detección inteligente de amenazas que analiza logs, DNS y eventos CloudTrail."
+
+        "📖 ¿Qué es Amazon GuardDuty?\n"
+        "Amazon GuardDuty es un servicio de detección inteligente de "
+        "amenazas que monitorea continuamente una cuenta AWS para identificar "
+        "actividades sospechosas, comportamientos anómalos y posibles ataques.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Analiza eventos de AWS CloudTrail.\n"
+        "- Supervisa consultas DNS.\n"
+        "- Monitorea registros de flujo de VPC.\n"
+        "- Utiliza inteligencia artificial y detección de anomalías.\n"
+        "- No requiere administrar infraestructura.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Si una credencial comprometida intenta acceder desde una ubicación "
+        "inusual o realiza actividades sospechosas, GuardDuty puede generar "
+        "una alerta de seguridad.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- AWS Config evalúa configuraciones y cumplimiento.\n"
+        "- CloudFormation automatiza infraestructura.\n"
+        "- Athena permite consultar datos mediante SQL.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona detección de amenazas, actividad "
+        "sospechosa o monitoreo de seguridad, la respuesta suele ser "
+        "Amazon GuardDuty."
     )
 },
 
@@ -8728,7 +9402,32 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Amazon Macie\n\n"
-        "📖 Identifica datos sensibles como números de tarjetas de crédito, PII y datos personales en S3."
+
+        "📖 ¿Qué es Amazon Macie?\n"
+        "Amazon Macie es un servicio de seguridad que utiliza machine "
+        "learning para descubrir, clasificar y proteger datos sensibles "
+        "almacenados en Amazon S3.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Analiza automáticamente buckets S3.\n"
+        "- Detecta información personal identificable (PII).\n"
+        "- Identifica números de tarjetas de crédito y datos sensibles.\n"
+        "- Genera hallazgos y alertas de seguridad.\n"
+        "- Ayuda en cumplimiento normativo y auditorías.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una organización puede utilizar Macie para identificar si "
+        "un bucket S3 contiene números de identificación, información "
+        "financiera o datos personales expuestos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- GuardDuty detecta amenazas y comportamientos sospechosos.\n"
+        "- Inspector analiza vulnerabilidades en cargas de trabajo.\n"
+        "- Shield protege contra ataques DDoS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona datos sensibles, privacidad, PII "
+        "o descubrimiento de información en S3, piensa en Amazon Macie."
     )
 },
 
@@ -8745,7 +9444,36 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: AWS Shield\n\n"
-        "📖 Protege aplicaciones y recursos AWS frente a ataques distribuidos de denegación de servicio."
+
+        "📖 ¿Qué es AWS Shield?\n"
+        "AWS Shield es un servicio administrado que protege aplicaciones, "
+        "sitios web y recursos AWS frente a ataques distribuidos de "
+        "denegación de servicio (DDoS).\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Protección automática contra ataques DDoS.\n"
+        "- AWS Shield Standard está incluido sin costo adicional.\n"
+        "- AWS Shield Advanced proporciona protección avanzada.\n"
+        "- Se integra con CloudFront, Route 53 y Elastic Load Balancing.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Si un sitio web recibe millones de solicitudes maliciosas para "
+        "intentar saturarlo, AWS Shield ayuda a mitigar el ataque y "
+        "mantener el servicio disponible.\n\n"
+
+        "📖 Diferencia con AWS WAF:\n"
+        "- Shield protege contra ataques DDoS.\n"
+        "- WAF filtra y bloquea solicitudes HTTP/HTTPS mediante reglas.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- AWS WAF protege aplicaciones web mediante reglas de filtrado.\n"
+        "- Macie identifica datos sensibles en S3.\n"
+        "- CloudTrail registra eventos y llamadas API.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "DDoS = AWS Shield.\n"
+        "Filtrado de tráfico web = AWS WAF.\n"
+        "Es una diferencia muy común en el examen Practitioner."
     )
 },
 
@@ -8762,7 +9490,38 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Network ACL\n\n"
-        "📖 Las NACL actúan como una capa adicional de seguridad aplicada a subredes."
+
+        "📖 ¿Qué es una Network ACL?\n"
+        "Una Network Access Control List (NACL) es una capa de seguridad "
+        "que controla el tráfico entrante y saliente de una subred dentro "
+        "de una Amazon VPC.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Funciona a nivel de subnet.\n"
+        "- Permite reglas Allow y Deny.\n"
+        "- Es un firewall sin estado (stateless).\n"
+        "- Controla tráfico de entrada y salida.\n"
+        "- Complementa la seguridad proporcionada por los Security Groups.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede bloquear rangos completos de direcciones IP "
+        "para todas las instancias alojadas en una subnet determinada.\n\n"
+
+        "📖 Diferencia con Security Group:\n"
+        "- Network ACL = nivel de subnet.\n"
+        "- Security Group = nivel de instancia.\n"
+        "- Network ACL = stateless.\n"
+        "- Security Group = stateful.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Security Group protege instancias individuales.\n"
+        "- Internet Gateway proporciona acceso a Internet.\n"
+        "- Route Table define el enrutamiento del tráfico.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Subnet = Network ACL.\n"
+        "Instancia = Security Group.\n"
+        "Esta distinción aparece con mucha frecuencia en Practitioner."
     )
 },
 
@@ -8778,8 +9537,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: S3 Standard-IA\n\n"
-        "📖 IA significa Infrequent Access. Reduce costos manteniendo acceso rápido."
+        "✅ Respuesta correcta: Amazon S3 Standard-IA\n\n"
+
+        "📖 ¿Qué es S3 Standard-IA?\n"
+        "S3 Standard-Infrequent Access (IA) es una clase de almacenamiento "
+        "diseñada para datos que no se consultan con frecuencia, pero que "
+        "deben estar disponibles inmediatamente cuando se necesiten.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- IA significa Infrequent Access.\n"
+        "- Menor costo de almacenamiento que S3 Standard.\n"
+        "- Acceso en milisegundos.\n"
+        "- Ideal para respaldos y recuperación ante desastres.\n"
+        "- Mantiene la misma durabilidad de S3.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede almacenar copias de seguridad mensuales que "
+        "normalmente no utiliza, pero que deben recuperarse rápidamente "
+        "en caso de una contingencia.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Glacier Deep Archive está pensado para archivado a muy largo plazo.\n"
+        "- EBS es almacenamiento en bloques para EC2.\n"
+        "- EFS es un sistema de archivos compartido.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Acceso poco frecuente + recuperación inmediata = S3 Standard-IA.\n"
+        "Archivado por años + recuperación lenta = Glacier."
     )
 },
 
@@ -8795,7 +9579,38 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Ubicación geográfica que contiene varias Availability Zones."
+        "✅ Respuesta correcta: Ubicación geográfica que contiene varias Availability Zones\n\n"
+
+        "📖 ¿Qué es una Región AWS?\n"
+        "Una Región AWS es una ubicación geográfica independiente donde "
+        "AWS opera infraestructura física. Cada región contiene múltiples "
+        "Availability Zones conectadas mediante redes de alta velocidad.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Cada región está aislada de otras regiones.\n"
+        "- Contiene múltiples Availability Zones.\n"
+        "- Permite desplegar recursos cerca de los usuarios.\n"
+        "- Ayuda a reducir la latencia.\n"
+        "- Facilita estrategias de resiliencia y recuperación ante desastres.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa latinoamericana puede desplegar sus recursos en la "
+        "región AWS South America (São Paulo) para ofrecer menor latencia "
+        "a sus usuarios.\n\n"
+
+        "📖 Relación con Availability Zones:\n"
+        "- Región = área geográfica completa.\n"
+        "- Availability Zone = uno o más centros de datos dentro de una región.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Una subnet es una división lógica de una VPC.\n"
+        "- Una VPC es una red privada virtual.\n"
+        "- Un centro de datos individual no representa una región completa.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Región = varias Availability Zones.\n"
+        "Availability Zone = uno o más centros de datos.\n"
+        "AWS evalúa mucho esta diferencia en Practitioner."
     )
 },
 
@@ -8811,7 +9626,34 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Descuentos por uso agregado."
+        "✅ Respuesta correcta: Descuentos por uso agregado\n\n"
+
+        "📖 ¿Qué es la facturación consolidada?\n"
+        "La facturación consolidada de AWS Organizations permite agrupar "
+        "múltiples cuentas AWS bajo una única organización para simplificar "
+        "la administración financiera y aprovechar beneficios compartidos.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Una única factura para varias cuentas.\n"
+        "- Administración centralizada de costos.\n"
+        "- Consolidación del uso de servicios AWS.\n"
+        "- Posibilidad de obtener mayores descuentos por volumen.\n"
+        "- Mantiene la separación lógica entre cuentas.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa con cuentas separadas para desarrollo, pruebas y "
+        "producción puede recibir una sola factura y beneficiarse del "
+        "consumo agregado de todas ellas.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- No aumenta la capacidad de almacenamiento.\n"
+        "- No agrega nuevas regiones AWS.\n"
+        "- No incrementa automáticamente los permisos IAM.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona múltiples cuentas y optimización de costos, "
+        "la respuesta suele estar relacionada con AWS Organizations y la "
+        "facturación consolidada."
     )
 },
 
@@ -8827,7 +9669,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Desplegar recursos rápidamente."
+        "✅ Respuesta correcta: Desplegar recursos rápidamente\n\n"
+
+        "📖 ¿Qué significa agilidad en la nube?\n"
+        "La agilidad es la capacidad de aprovisionar y desplegar recursos "
+        "tecnológicos en minutos, permitiendo responder rápidamente a las "
+        "necesidades del negocio.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Implementación rápida de recursos.\n"
+        "- Menor tiempo de salida al mercado.\n"
+        "- Adaptación rápida a cambios de demanda.\n"
+        "- Reducción de procesos manuales.\n"
+        "- Innovación más rápida.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede crear nuevos servidores, bases de datos o "
+        "ambientes completos en pocos minutos sin esperar semanas para "
+        "adquirir hardware físico.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- La nube reduce la necesidad de comprar hardware.\n"
+        "- La disponibilidad suele aumentar, no disminuir.\n"
+        "- La nube busca reducir, no aumentar, los tiempos de entrega.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Agilidad normalmente significa rapidez para desplegar recursos "
+        "y adaptarse a nuevas necesidades del negocio."
     )
 },
 
@@ -8843,7 +9711,31 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Seguridad de la infraestructura física."
+        "✅ Respuesta correcta: Seguridad de la infraestructura física\n\n"
+
+        "📖 ¿Qué es el modelo de responsabilidad compartida?\n"
+        "AWS es responsable de la seguridad de la nube, mientras que el "
+        "cliente es responsable de la seguridad en la nube.\n\n"
+
+        "📖 Responsabilidades de AWS:\n"
+        "- Centros de datos físicos.\n"
+        "- Hardware y servidores.\n"
+        "- Redes globales.\n"
+        "- Infraestructura subyacente.\n"
+        "- Sistemas de energía y refrigeración.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "AWS administra la seguridad física de los centros de datos donde "
+        "se ejecutan los servicios utilizados por los clientes.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- La gestión de usuarios IAM corresponde al cliente.\n"
+        "- La clasificación de datos es responsabilidad del cliente.\n"
+        "- La configuración de permisos también es responsabilidad del cliente.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Infraestructura física, hardware y centros de datos = AWS.\n"
+        "Usuarios, datos y permisos = Cliente."
     )
 },
 
@@ -8859,7 +9751,31 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Configurar permisos IAM."
+        "✅ Respuesta correcta: Configurar permisos IAM\n\n"
+
+        "📖 ¿Qué responsabilidades tiene el cliente?\n"
+        "El cliente es responsable de proteger sus datos, administrar "
+        "identidades y configurar adecuadamente el acceso a los recursos AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Gestión de usuarios IAM.\n"
+        "- Configuración de permisos y políticas.\n"
+        "- Protección y clasificación de datos.\n"
+        "- Configuración de aplicaciones.\n"
+        "- Gestión de credenciales y MFA.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Un administrador debe definir quién puede acceder a un bucket S3 "
+        "o lanzar una instancia EC2 mediante políticas IAM.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Los centros de datos son administrados por AWS.\n"
+        "- El hardware físico es administrado por AWS.\n"
+        "- La energía eléctrica y la infraestructura física son responsabilidad de AWS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Usuarios, datos, permisos y configuraciones = Cliente.\n"
+        "Infraestructura física = AWS."
     )
 },
 
@@ -8875,7 +9791,30 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Tags."
+        "✅ Respuesta correcta: Tags\n\n"
+
+        "📖 ¿Qué son las Tags?\n"
+        "Las etiquetas (Tags) son pares clave-valor que permiten organizar, "
+        "identificar y administrar recursos AWS de manera más eficiente.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Facilitan la administración de recursos.\n"
+        "- Ayudan a realizar seguimiento de costos.\n"
+        "- Permiten clasificar recursos por proyecto o departamento.\n"
+        "- Se utilizan en reportes financieros y automatizaciones.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una instancia EC2 puede tener etiquetas como "
+        "'Proyecto=ERP' o 'Ambiente=Producción' para identificarla fácilmente.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Snapshots son copias de seguridad.\n"
+        "- Subnets son segmentos de red.\n"
+        "- Buckets son contenedores de almacenamiento S3.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de organización de recursos, asignación "
+        "de costos o categorías administrativas, piensa en Tags."
     )
 },
 
@@ -8891,7 +9830,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: AWS Audit Manager."
+        "✅ Respuesta correcta: AWS Audit Manager\n\n"
+
+        "📖 ¿Qué es AWS Audit Manager?\n"
+        "AWS Audit Manager ayuda a recopilar, organizar y evaluar "
+        "automáticamente evidencias necesarias para auditorías y procesos "
+        "de cumplimiento normativo.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Automatiza la recopilación de evidencias.\n"
+        "- Simplifica auditorías de cumplimiento.\n"
+        "- Genera reportes y evaluaciones.\n"
+        "- Reduce tareas manuales.\n"
+        "- Facilita demostrar conformidad con estándares regulatorios.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una organización puede utilizar Audit Manager para preparar "
+        "evidencias relacionadas con controles de seguridad requeridos "
+        "por auditores externos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Athena ejecuta consultas SQL.\n"
+        "- Lambda ejecuta código sin administrar servidores.\n"
+        "- SNS envía mensajes y notificaciones.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Auditoría, cumplimiento, evidencias o compliance suelen "
+        "apuntar a AWS Audit Manager."
     )
 },
 
@@ -8907,7 +9872,30 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Basic Support."
+        "✅ Respuesta correcta: Basic Support\n\n"
+
+        "📖 ¿Qué es AWS Basic Support?\n"
+        "Es el plan de soporte incluido automáticamente para todos los "
+        "clientes de AWS sin costo adicional.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- No tiene costo adicional.\n"
+        "- Incluye acceso a documentación y recursos técnicos.\n"
+        "- Permite administrar casos relacionados con facturación.\n"
+        "- Incluye acceso a AWS Trusted Advisor con funcionalidades limitadas.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa que acaba de crear una cuenta AWS puede utilizar "
+        "Basic Support sin pagar un plan de soporte adicional.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Developer es un plan pago.\n"
+        "- Business es un plan pago con soporte ampliado.\n"
+        "- Enterprise es el nivel más avanzado y también es pago.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si preguntan qué soporte está disponible de forma gratuita, "
+        "la respuesta siempre será Basic Support."
     )
 },
 
@@ -8923,7 +9911,32 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: General Purpose."
+        "✅ Respuesta correcta: General Purpose\n\n"
+
+        "📖 ¿Qué son las instancias General Purpose?\n"
+        "Las instancias de propósito general están diseñadas para ofrecer "
+        "un equilibrio entre CPU, memoria y capacidad de red. Son ideales "
+        "para una amplia variedad de aplicaciones empresariales y cargas "
+        "de trabajo comunes.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Balance entre CPU, memoria y red.\n"
+        "- Adecuadas para aplicaciones web y empresariales.\n"
+        "- Utilizadas frecuentemente en ambientes de desarrollo.\n"
+        "- Incluyen familias populares como T y M.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación web corporativa con tráfico moderado puede "
+        "ejecutarse eficientemente sobre una instancia General Purpose.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Memory Optimized está diseñada para aplicaciones que consumen grandes cantidades de memoria.\n"
+        "- Accelerated Computing utiliza GPU o aceleradores especializados.\n"
+        "- Storage Optimized está orientada a aplicaciones con alto uso de disco.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona una carga equilibrada entre CPU, RAM y red, "
+        "la respuesta normalmente será General Purpose."
     )
 },
 
@@ -8939,7 +9952,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Backups y parches automáticos."
+        "✅ Respuesta correcta: Backups y parches automáticos\n\n"
+
+        "📖 ¿Qué es Amazon RDS?\n"
+        "Amazon Relational Database Service (RDS) es un servicio "
+        "administrado que facilita la ejecución de bases de datos "
+        "relacionales en AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Backups automáticos.\n"
+        "- Aplicación automática de parches.\n"
+        "- Alta disponibilidad mediante Multi-AZ.\n"
+        "- Escalabilidad simplificada.\n"
+        "- Reducción de tareas operativas.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Un administrador puede concentrarse en la base de datos mientras "
+        "AWS se encarga de respaldos, mantenimiento y actualizaciones.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- RDS elimina la necesidad de administrar hardware manualmente.\n"
+        "- Está diseñado para aumentar la disponibilidad.\n"
+        "- El cliente no administra infraestructura física.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de simplificar la administración de bases de "
+        "datos, backups automáticos o mantenimiento administrado, "
+        "la respuesta suele ser Amazon RDS."
     )
 },
 
@@ -8955,7 +9994,34 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Agregar más instancias."
+        "✅ Respuesta correcta: Agregar más instancias\n\n"
+
+        "📖 ¿Qué es la escalabilidad horizontal?\n"
+        "La escalabilidad horizontal consiste en incrementar la capacidad "
+        "de una aplicación agregando más servidores o instancias que "
+        "trabajan conjuntamente para distribuir la carga.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- También llamada Scale Out.\n"
+        "- Incrementa capacidad agregando instancias.\n"
+        "- Mejora disponibilidad y resiliencia.\n"
+        "- Se utiliza frecuentemente junto con Auto Scaling y Load Balancers.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Si una aplicación recibe mucho tráfico, AWS Auto Scaling puede "
+        "crear nuevas instancias EC2 automáticamente para soportar la carga.\n\n"
+
+        "📖 Diferencia con escalabilidad vertical:\n"
+        "- Horizontal = más servidores.\n"
+        "- Vertical = más recursos en el mismo servidor.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Agregar memoria corresponde a escalabilidad vertical.\n"
+        "- Aumentar almacenamiento no implica escalar horizontalmente.\n"
+        "- Crear una VPC nueva no aumenta capacidad de procesamiento.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Más instancias = Escalabilidad Horizontal."
     )
 },
 
@@ -8971,7 +10037,34 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Aumentar CPU o RAM de una instancia."
+        "✅ Respuesta correcta: Aumentar CPU o RAM de una instancia\n\n"
+
+        "📖 ¿Qué es la escalabilidad vertical?\n"
+        "La escalabilidad vertical consiste en incrementar los recursos "
+        "de un servidor existente agregando más CPU, memoria o capacidad "
+        "de procesamiento.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- También llamada Scale Up.\n"
+        "- Mejora el rendimiento de una sola instancia.\n"
+        "- Requiere cambiar a un tipo de instancia más potente.\n"
+        "- Tiene límites físicos según la capacidad disponible.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una instancia EC2 t3.medium puede migrarse a una m5.large para "
+        "obtener más CPU y memoria.\n\n"
+
+        "📖 Diferencia con escalabilidad horizontal:\n"
+        "- Vertical = más CPU o RAM.\n"
+        "- Horizontal = más instancias.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Agregar instancias corresponde a escalabilidad horizontal.\n"
+        "- Crear una región no mejora una instancia específica.\n"
+        "- S3 no participa en este concepto.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Más CPU o RAM en el mismo servidor = Escalabilidad Vertical."
     )
 },
 
@@ -8987,7 +10080,31 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Amazon Route 53."
+        "✅ Respuesta correcta: Amazon Route 53\n\n"
+
+        "📖 ¿Qué es Amazon Route 53?\n"
+        "Route 53 es el servicio DNS administrado de AWS que permite "
+        "registrar dominios y dirigir el tráfico hacia aplicaciones y "
+        "recursos alojados en AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Registro de dominios.\n"
+        "- Resolución DNS.\n"
+        "- Enrutamiento inteligente.\n"
+        "- Health Checks.\n"
+        "- Alta disponibilidad global.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede registrar el dominio empresa.com y apuntarlo "
+        "hacia una aplicación desplegada en AWS.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- CloudFront es una CDN.\n"
+        "- ELB distribuye tráfico entre servidores.\n"
+        "- CloudWatch monitorea recursos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "DNS, dominio, hostname o resolución de nombres = Route 53."
     )
 },
 
@@ -9003,7 +10120,30 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: AWS Certificate Manager."
+        "✅ Respuesta correcta: AWS Certificate Manager (ACM)\n\n"
+
+        "📖 ¿Qué es AWS Certificate Manager?\n"
+        "AWS Certificate Manager permite aprovisionar, administrar y "
+        "renovar certificados SSL/TLS para proteger aplicaciones y sitios web.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Emisión de certificados administrados por AWS.\n"
+        "- Renovación automática.\n"
+        "- Integración con Elastic Load Balancer.\n"
+        "- Integración con Amazon CloudFront.\n"
+        "- Facilita la implementación de HTTPS.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede proteger su aplicación web con HTTPS utilizando "
+        "un certificado administrado automáticamente por ACM.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- KMS administra claves de cifrado.\n"
+        "- GuardDuty detecta amenazas.\n"
+        "- Inspector identifica vulnerabilidades.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "SSL, TLS, HTTPS o certificados digitales = AWS Certificate Manager."
     )
 },
 
@@ -9019,8 +10159,34 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Costos menores debido al uso agregado de millones de clientes.\n\n"
-        "📖 La economía de escala es uno de los beneficios fundamentales del modelo cloud."
+        "✅ Respuesta correcta: Costos menores debido al uso agregado de millones de clientes\n\n"
+
+        "📖 ¿Qué es la economía de escala en la nube?\n"
+        "La economía de escala es uno de los beneficios fundamentales del "
+        "cloud computing. AWS opera infraestructura para millones de clientes "
+        "en todo el mundo, permitiendo distribuir costos y ofrecer servicios "
+        "a precios más bajos que muchas soluciones tradicionales.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Los costos se distribuyen entre millones de clientes.\n"
+        "- AWS compra infraestructura a gran escala.\n"
+        "- Reduce costos operativos para los clientes.\n"
+        "- Permite acceder a tecnología empresarial sin grandes inversiones.\n"
+        "- Es un beneficio clave del modelo cloud.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una pequeña empresa puede utilizar servidores, almacenamiento y "
+        "bases de datos de nivel empresarial sin construir su propio centro "
+        "de datos ni realizar grandes inversiones iniciales.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Comprar más hardware local incrementa costos.\n"
+        "- Utilizar un solo centro de datos no representa economía de escala.\n"
+        "- La economía de escala busca reducir costos, no aumentarlos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de reducción de costos gracias al tamaño "
+        "global de AWS, la respuesta normalmente será economía de escala."
     )
 },
 
@@ -9037,7 +10203,39 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Amazon GuardDuty\n\n"
-        "📖 Servicio de detección inteligente de amenazas que analiza logs, DNS y eventos CloudTrail."
+
+        "📖 ¿Qué es Amazon GuardDuty?\n"
+        "Amazon GuardDuty es un servicio administrado de detección de "
+        "amenazas que monitorea continuamente una cuenta AWS para "
+        "identificar actividades sospechosas, comportamientos anómalos "
+        "y posibles riesgos de seguridad.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Analiza eventos de AWS CloudTrail.\n"
+        "- Monitorea consultas DNS.\n"
+        "- Analiza VPC Flow Logs.\n"
+        "- Utiliza machine learning e inteligencia de amenazas.\n"
+        "- Genera alertas de seguridad automáticamente.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Si una credencial IAM es utilizada desde una ubicación geográfica "
+        "inusual o una instancia EC2 se comunica con una dirección IP "
+        "maliciosa conocida, GuardDuty puede generar una alerta.\n\n"
+
+        "📖 Diferencias importantes:\n"
+        "- GuardDuty detecta amenazas.\n"
+        "- CloudTrail registra actividades.\n"
+        "- Config evalúa configuraciones.\n"
+        "- Security Hub centraliza hallazgos de seguridad.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- AWS Config revisa configuraciones y cumplimiento.\n"
+        "- CloudFormation automatiza infraestructura.\n"
+        "- Athena ejecuta consultas SQL.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Amenazas, actividad sospechosa, accesos inusuales o detección "
+        "automática de riesgos = Amazon GuardDuty."
     )
 },
 
@@ -9054,7 +10252,36 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Amazon Macie\n\n"
-        "📖 Identifica datos sensibles como números de tarjetas de crédito, PII y datos personales en S3."
+
+        "📖 ¿Qué es Amazon Macie?\n"
+        "Amazon Macie es un servicio de seguridad que utiliza machine "
+        "learning para descubrir, clasificar y proteger información "
+        "sensible almacenada en Amazon S3.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Analiza automáticamente buckets S3.\n"
+        "- Detecta información personal identificable (PII).\n"
+        "- Identifica números de tarjetas de crédito y datos financieros.\n"
+        "- Genera hallazgos de seguridad.\n"
+        "- Ayuda con auditorías y cumplimiento normativo.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede utilizar Macie para identificar si un bucket "
+        "contiene datos personales de clientes o información confidencial.\n\n"
+
+        "📖 Diferencias importantes:\n"
+        "- Macie descubre datos sensibles.\n"
+        "- GuardDuty detecta amenazas.\n"
+        "- Inspector busca vulnerabilidades.\n"
+        "- Shield protege contra ataques DDoS.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- GuardDuty detecta actividades sospechosas.\n"
+        "- Inspector identifica vulnerabilidades.\n"
+        "- Shield protege contra ataques DDoS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "PII, datos personales, privacidad o análisis de buckets S3 = Amazon Macie."
     )
 },
 
@@ -9071,7 +10298,35 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: AWS Shield\n\n"
-        "📖 Protege aplicaciones y recursos AWS frente a ataques distribuidos de denegación de servicio."
+
+        "📖 ¿Qué es AWS Shield?\n"
+        "AWS Shield es un servicio administrado que protege recursos y "
+        "aplicaciones AWS contra ataques distribuidos de denegación de "
+        "servicio (DDoS).\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Protección automática contra ataques DDoS.\n"
+        "- Shield Standard está incluido para todos los clientes AWS.\n"
+        "- Shield Advanced proporciona protección adicional.\n"
+        "- Se integra con CloudFront, Route 53 y Load Balancers.\n"
+        "- Ayuda a mantener la disponibilidad de aplicaciones.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Si un atacante intenta saturar un sitio web con millones de "
+        "solicitudes, AWS Shield ayuda a absorber y mitigar el ataque.\n\n"
+
+        "📖 Diferencia con AWS WAF:\n"
+        "- Shield protege contra DDoS.\n"
+        "- WAF filtra solicitudes HTTP y HTTPS mediante reglas.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- AWS WAF filtra tráfico web.\n"
+        "- Macie descubre datos sensibles.\n"
+        "- CloudTrail registra eventos y actividades API.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "DDoS = AWS Shield.\n"
+        "Filtrado de aplicaciones web = AWS WAF."
     )
 },
 
@@ -9088,7 +10343,38 @@ preguntas_cloud_practitioner = [
     "correcta": 0,
     "explicacion": (
         "✅ Respuesta correcta: Network ACL\n\n"
-        "📖 Las NACL actúan como una capa adicional de seguridad aplicada a subredes."
+
+        "📖 ¿Qué es una Network ACL?\n"
+        "Una Network Access Control List (NACL) es una capa de seguridad "
+        "que controla el tráfico entrante y saliente de una subnet dentro "
+        "de una Amazon VPC.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Funciona a nivel de subnet.\n"
+        "- Permite reglas Allow y Deny.\n"
+        "- Es stateless (sin estado).\n"
+        "- Evalúa tráfico entrante y saliente.\n"
+        "- Agrega una capa adicional de protección.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede bloquear completamente un rango de direcciones "
+        "IP para todas las instancias ubicadas dentro de una subnet.\n\n"
+
+        "📖 Diferencia con Security Groups:\n"
+        "- Network ACL = nivel de subnet.\n"
+        "- Security Group = nivel de instancia.\n"
+        "- Network ACL = stateless.\n"
+        "- Security Group = stateful.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Security Group protege instancias EC2.\n"
+        "- Internet Gateway proporciona salida a Internet.\n"
+        "- Route Table define rutas de red.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Subnet = Network ACL.\n"
+        "Instancia = Security Group.\n"
+        "Una de las diferencias más preguntadas en AWS Practitioner."
     )
 },
 
@@ -9104,8 +10390,39 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: S3 Standard-IA\n\n"
-        "📖 IA significa Infrequent Access. Reduce costos manteniendo acceso rápido."
+        "✅ Respuesta correcta: Amazon S3 Standard-IA\n\n"
+
+        "📖 ¿Qué es S3 Standard-IA?\n"
+        "Amazon S3 Standard-Infrequent Access (IA) es una clase de "
+        "almacenamiento diseñada para datos que se utilizan con poca "
+        "frecuencia, pero que deben estar disponibles inmediatamente "
+        "cuando se necesiten.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- IA significa Infrequent Access.\n"
+        "- Menor costo de almacenamiento que S3 Standard.\n"
+        "- Recuperación inmediata en milisegundos.\n"
+        "- Alta durabilidad y disponibilidad.\n"
+        "- Ideal para respaldos y recuperación ante desastres.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede almacenar copias de seguridad mensuales que "
+        "rara vez consulta, pero que necesita recuperar rápidamente en "
+        "caso de una emergencia.\n\n"
+
+        "📖 Diferencia con Glacier:\n"
+        "- Standard-IA permite acceso inmediato.\n"
+        "- Glacier está orientado al archivado.\n"
+        "- Glacier puede requerir tiempos de recuperación mayores.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Glacier Deep Archive está diseñado para archivado a muy largo plazo.\n"
+        "- EBS es almacenamiento en bloques para EC2.\n"
+        "- EFS es almacenamiento compartido basado en archivos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Poco acceso + recuperación rápida = S3 Standard-IA.\n"
+        "Archivado a muy largo plazo + costo mínimo = Glacier."
     )
 },
 
@@ -9121,7 +10438,39 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Ubicación geográfica que contiene varias Availability Zones."
+        "✅ Respuesta correcta: Ubicación geográfica que contiene varias Availability Zones\n\n"
+
+        "📖 ¿Qué es una Región AWS?\n"
+        "Una Región AWS es una ubicación geográfica independiente donde "
+        "AWS opera infraestructura física para ofrecer sus servicios cloud. "
+        "Cada región está compuesta por múltiples Availability Zones "
+        "(AZ) conectadas mediante redes de alta velocidad.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Una región contiene varias Availability Zones.\n"
+        "- Las regiones están aisladas entre sí.\n"
+        "- Permiten desplegar recursos cerca de los usuarios.\n"
+        "- Ayudan a reducir la latencia.\n"
+        "- Son fundamentales para la resiliencia y recuperación ante desastres.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa latinoamericana puede implementar su aplicación en "
+        "la región South America (São Paulo) para ofrecer una mejor "
+        "experiencia a sus usuarios.\n\n"
+
+        "📖 Diferencia importante:\n"
+        "- Región = área geográfica completa.\n"
+        "- Availability Zone = uno o más centros de datos dentro de una región.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Una subnet es una división lógica de una VPC.\n"
+        "- Una VPC es una red privada virtual.\n"
+        "- Un centro de datos individual no representa una región completa.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Región = varias Availability Zones.\n"
+        "Availability Zone = uno o más centros de datos.\n"
+        "Esta diferencia aparece frecuentemente en el examen Practitioner."
     )
 },
 
@@ -9137,7 +10486,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Descuentos por uso agregado."
+        "✅ Respuesta correcta: Descuentos por uso agregado\n\n"
+
+        "📖 ¿Qué es la facturación consolidada?\n"
+        "AWS Organizations permite administrar múltiples cuentas AWS "
+        "desde una organización centralizada y recibir una única factura "
+        "consolidada para todas ellas.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Una sola factura para múltiples cuentas.\n"
+        "- Administración simplificada de costos.\n"
+        "- Uso agregado entre cuentas.\n"
+        "- Acceso a beneficios y descuentos acumulados.\n"
+        "- Mejor visibilidad financiera de la organización.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede tener cuentas separadas para producción, "
+        "desarrollo y pruebas, pero mantener una única factura y "
+        "aprovechar el consumo acumulado.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- No incrementa el almacenamiento disponible.\n"
+        "- No agrega nuevas regiones AWS.\n"
+        "- No otorga más permisos IAM automáticamente.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Múltiples cuentas + ahorro de costos + una sola factura = "
+        "AWS Organizations con facturación consolidada."
     )
 },
 
@@ -9153,7 +10528,33 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Desplegar recursos rápidamente."
+        "✅ Respuesta correcta: Desplegar recursos rápidamente\n\n"
+
+        "📖 ¿Qué significa agilidad en la nube?\n"
+        "La agilidad es la capacidad de aprovisionar recursos e "
+        "implementar soluciones rápidamente, permitiendo responder "
+        "con mayor velocidad a las necesidades del negocio.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Creación rápida de recursos.\n"
+        "- Menor tiempo de salida al mercado.\n"
+        "- Mayor capacidad de innovación.\n"
+        "- Adaptación rápida a cambios de demanda.\n"
+        "- Menos dependencia de procesos manuales.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede implementar nuevos servidores, bases de datos "
+        "o aplicaciones en minutos, en lugar de esperar semanas por "
+        "equipos físicos.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- La nube reduce la necesidad de comprar hardware.\n"
+        "- No busca reducir disponibilidad.\n"
+        "- Busca disminuir los tiempos de entrega, no aumentarlos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Agilidad suele asociarse con velocidad, innovación y "
+        "aprovisionamiento rápido de recursos."
     )
 },
 
@@ -9169,7 +10570,31 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Seguridad de la infraestructura física."
+        "✅ Respuesta correcta: Seguridad de la infraestructura física\n\n"
+
+        "📖 ¿Qué es el modelo de responsabilidad compartida?\n"
+        "AWS es responsable de la seguridad de la nube, mientras que "
+        "el cliente es responsable de la seguridad dentro de la nube.\n\n"
+
+        "📖 Responsabilidades de AWS:\n"
+        "- Centros de datos físicos.\n"
+        "- Hardware y servidores.\n"
+        "- Redes físicas.\n"
+        "- Infraestructura global.\n"
+        "- Sistemas de energía y refrigeración.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "AWS controla el acceso físico a los centros de datos y protege "
+        "el hardware donde se ejecutan los servicios utilizados por los clientes.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- La gestión de usuarios IAM es responsabilidad del cliente.\n"
+        "- La clasificación de datos es responsabilidad del cliente.\n"
+        "- La configuración de permisos corresponde al cliente.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Infraestructura física, hardware y centros de datos = AWS.\n"
+        "Usuarios, datos y configuraciones = Cliente."
     )
 },
 
@@ -9185,7 +10610,31 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Configurar permisos IAM."
+        "✅ Respuesta correcta: Configurar permisos IAM\n\n"
+
+        "📖 ¿Qué responsabilidades tiene el cliente?\n"
+        "Los clientes son responsables de administrar el acceso a sus "
+        "recursos y proteger la información que almacenan en AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Gestión de usuarios IAM.\n"
+        "- Configuración de permisos y políticas.\n"
+        "- Protección y clasificación de datos.\n"
+        "- Configuración de aplicaciones.\n"
+        "- Implementación de MFA y controles de acceso.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Un administrador AWS debe decidir qué usuarios pueden acceder "
+        "a un bucket S3 o administrar instancias EC2 mediante IAM.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Los centros de datos son administrados por AWS.\n"
+        "- El hardware físico es administrado por AWS.\n"
+        "- La energía eléctrica es responsabilidad de AWS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Usuarios, permisos y datos = Cliente.\n"
+        "Infraestructura física = AWS."
     )
 },
 
@@ -9201,7 +10650,32 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Tags."
+        "✅ Respuesta correcta: Tags\n\n"
+
+        "📖 ¿Qué son las Tags?\n"
+        "Las etiquetas (Tags) son pares clave-valor utilizados para "
+        "identificar, organizar y administrar recursos AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Facilitan la organización de recursos.\n"
+        "- Ayudan a controlar y asignar costos.\n"
+        "- Permiten automatizaciones basadas en etiquetas.\n"
+        "- Mejoran la gobernanza y administración.\n"
+        "- Son ampliamente utilizadas en ambientes empresariales.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una instancia EC2 puede tener etiquetas como "
+        "'Proyecto=ERP', 'Ambiente=Producción' o "
+        "'Departamento=Finanzas'.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Snapshots son copias de seguridad.\n"
+        "- Subnets son segmentos de red.\n"
+        "- Buckets son contenedores de almacenamiento S3.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Organización de recursos, reportes de costos o clasificación "
+        "administrativa = Tags."
     )
 },
 
@@ -9217,7 +10691,37 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: AWS Audit Manager."
+        "✅ Respuesta correcta: AWS Audit Manager\n\n"
+
+        "📖 ¿Qué es AWS Audit Manager?\n"
+        "AWS Audit Manager ayuda a recopilar, organizar y evaluar "
+        "automáticamente evidencias para auditorías y procesos de "
+        "cumplimiento normativo.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Automatiza la recopilación de evidencias.\n"
+        "- Reduce el trabajo manual de auditoría.\n"
+        "- Facilita procesos de cumplimiento.\n"
+        "- Genera informes y evaluaciones.\n"
+        "- Ayuda a demostrar conformidad con estándares regulatorios.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una organización que debe cumplir normativas de seguridad puede "
+        "utilizar Audit Manager para recopilar evidencias necesarias para auditorías.\n\n"
+
+        "📖 Diferencia con otros servicios:\n"
+        "- Audit Manager recopila evidencias.\n"
+        "- CloudTrail registra actividades.\n"
+        "- Config evalúa configuraciones.\n"
+        "- GuardDuty detecta amenazas.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Athena ejecuta consultas SQL.\n"
+        "- Lambda ejecuta código serverless.\n"
+        "- SNS envía mensajes y notificaciones.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Auditorías, cumplimiento, compliance o evidencias = AWS Audit Manager."
     )
 },
 
@@ -9233,7 +10737,38 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Basic Support."
+        "✅ Respuesta correcta: Basic Support\n\n"
+
+        "📖 ¿Qué es AWS Basic Support?\n"
+        "AWS Basic Support es el plan de soporte incluido automáticamente "
+        "para todos los clientes de AWS sin costo adicional. Proporciona "
+        "acceso a recursos esenciales para comenzar a utilizar la nube.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Incluido gratuitamente con cualquier cuenta AWS.\n"
+        "- Acceso a documentación técnica y whitepapers.\n"
+        "- Acceso al AWS Health Dashboard.\n"
+        "- Gestión de casos relacionados con facturación.\n"
+        "- Acceso limitado a AWS Trusted Advisor.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una startup que acaba de crear su cuenta AWS puede utilizar "
+        "Basic Support para consultar documentación oficial y resolver "
+        "inquietudes de facturación sin adquirir un plan adicional.\n\n"
+
+        "📖 Otros planes de soporte:\n"
+        "- Developer: soporte técnico para entornos de desarrollo.\n"
+        "- Business: soporte para cargas de trabajo productivas.\n"
+        "- Enterprise: soporte avanzado para organizaciones críticas.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Developer es un plan de soporte pago.\n"
+        "- Business es un plan pago orientado a producción.\n"
+        "- Enterprise es el plan más avanzado y también es de pago.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si preguntan cuál es el único plan de soporte gratuito, "
+        "la respuesta siempre será Basic Support."
     )
 },
 
@@ -9249,7 +10784,38 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: General Purpose."
+        "✅ Respuesta correcta: General Purpose\n\n"
+
+        "📖 ¿Qué son las instancias General Purpose?\n"
+        "Las instancias General Purpose ofrecen un equilibrio entre "
+        "CPU, memoria y red. Están diseñadas para ejecutar una gran "
+        "variedad de aplicaciones empresariales y cargas de trabajo comunes.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Balance entre procesamiento, memoria y red.\n"
+        "- Adecuadas para aplicaciones web.\n"
+        "- Ideales para entornos empresariales generales.\n"
+        "- Son una de las familias EC2 más utilizadas.\n"
+        "- Incluyen familias como T y M.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación web corporativa con tráfico moderado puede "
+        "ejecutarse perfectamente en una instancia de propósito general.\n\n"
+
+        "📖 Otras familias EC2:\n"
+        "- Memory Optimized: grandes cantidades de RAM.\n"
+        "- Compute Optimized: alto rendimiento de CPU.\n"
+        "- Storage Optimized: alto rendimiento de disco.\n"
+        "- Accelerated Computing: GPU y aceleradores especializados.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Memory Optimized prioriza la memoria.\n"
+        "- Accelerated Computing está orientada a GPU y ML.\n"
+        "- Storage Optimized está diseñada para alto rendimiento de almacenamiento.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta habla de una carga equilibrada entre CPU, memoria y red, "
+        "la respuesta normalmente será General Purpose."
     )
 },
 
@@ -9265,7 +10831,40 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Backups y parches automáticos."
+        "✅ Respuesta correcta: Backups y parches automáticos\n\n"
+
+        "📖 ¿Qué es Amazon RDS?\n"
+        "Amazon Relational Database Service (RDS) es un servicio "
+        "administrado que facilita la implementación, operación y "
+        "escalabilidad de bases de datos relacionales en AWS.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Backups automáticos.\n"
+        "- Aplicación automática de parches.\n"
+        "- Alta disponibilidad mediante Multi-AZ.\n"
+        "- Monitoreo integrado.\n"
+        "- Escalabilidad simplificada.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede utilizar Amazon RDS para ejecutar una base "
+        "de datos MySQL mientras AWS se encarga de respaldos, actualizaciones "
+        "y tareas de mantenimiento.\n\n"
+
+        "📖 Motores compatibles:\n"
+        "- MySQL.\n"
+        "- PostgreSQL.\n"
+        "- MariaDB.\n"
+        "- Oracle.\n"
+        "- Microsoft SQL Server.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- RDS elimina la necesidad de administrar hardware.\n"
+        "- Está diseñado para aumentar la disponibilidad.\n"
+        "- La infraestructura física es responsabilidad de AWS.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Backups automáticos, parches administrados y reducción de tareas "
+        "operativas suelen indicar Amazon RDS."
     )
 },
 
@@ -9281,7 +10880,39 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Agregar más instancias."
+        "✅ Respuesta correcta: Agregar más instancias\n\n"
+
+        "📖 ¿Qué es la escalabilidad horizontal?\n"
+        "La escalabilidad horizontal consiste en aumentar la capacidad "
+        "de una aplicación agregando más servidores o instancias para "
+        "distribuir la carga de trabajo.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- También se conoce como Scale Out.\n"
+        "- Incrementa capacidad agregando instancias.\n"
+        "- Mejora disponibilidad y resiliencia.\n"
+        "- Funciona junto con Elastic Load Balancing.\n"
+        "- Frecuentemente se implementa mediante Auto Scaling.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una aplicación pasa de 2 a 10 instancias EC2 cuando aumenta "
+        "el tráfico de usuarios.\n\n"
+
+        "📖 Relación con Auto Scaling:\n"
+        "AWS Auto Scaling normalmente implementa escalabilidad horizontal "
+        "lanzando o eliminando instancias automáticamente según la demanda.\n\n"
+
+        "📖 Diferencia con escalabilidad vertical:\n"
+        "- Horizontal = más instancias.\n"
+        "- Vertical = más CPU o RAM.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Agregar memoria corresponde a escalabilidad vertical.\n"
+        "- Aumentar disco no define escalabilidad horizontal.\n"
+        "- Crear una VPC no aumenta la potencia de procesamiento.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Más servidores o más instancias = Escalabilidad Horizontal."
     )
 },
 
@@ -9297,7 +10928,39 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Aumentar CPU o RAM de una instancia."
+        "✅ Respuesta correcta: Aumentar CPU o RAM de una instancia\n\n"
+
+        "📖 ¿Qué es la escalabilidad vertical?\n"
+        "La escalabilidad vertical consiste en aumentar los recursos "
+        "de un servidor existente agregando más CPU, RAM o potencia "
+        "de procesamiento.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- También se conoce como Scale Up.\n"
+        "- Incrementa recursos de una sola instancia.\n"
+        "- Suele requerir cambiar de tipo de instancia.\n"
+        "- Es fácil de implementar.\n"
+        "- Tiene límites físicos de crecimiento.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una instancia EC2 t3.medium puede convertirse en una m5.2xlarge "
+        "para obtener más CPU y memoria.\n\n"
+
+        "📖 Diferencia con escalabilidad horizontal:\n"
+        "- Vertical = más CPU y RAM.\n"
+        "- Horizontal = más instancias.\n\n"
+
+        "📖 Limitación importante:\n"
+        "La escalabilidad vertical tiene un límite porque existe un "
+        "tamaño máximo disponible para cada familia de instancias EC2.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Agregar instancias corresponde a escalabilidad horizontal.\n"
+        "- Crear regiones no incrementa recursos de una instancia.\n"
+        "- Los buckets S3 no participan en este tipo de escalado.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Más CPU o más RAM en el mismo servidor = Escalabilidad Vertical."
     )
 },
 
@@ -9313,7 +10976,38 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Amazon Route 53."
+        "✅ Respuesta correcta: Amazon Route 53\n\n"
+
+        "📖 ¿Qué es Amazon Route 53?\n"
+        "Route 53 es el servicio DNS administrado de AWS que permite "
+        "registrar dominios, administrar registros DNS y dirigir "
+        "tráfico hacia aplicaciones y recursos.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Registro de dominios.\n"
+        "- DNS administrado.\n"
+        "- Health Checks.\n"
+        "- Routing basado en latencia.\n"
+        "- Routing basado en geolocalización.\n"
+        "- Failover automático.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa registra el dominio empresa.com y utiliza Route 53 "
+        "para dirigir usuarios hacia una aplicación desplegada en AWS.\n\n"
+
+        "📖 Uso frecuente en AWS:\n"
+        "- Resolver nombres de dominio.\n"
+        "- Distribuir tráfico global.\n"
+        "- Detectar recursos no disponibles.\n"
+        "- Implementar estrategias de alta disponibilidad.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- CloudFront es una CDN.\n"
+        "- ELB distribuye tráfico entre servidores.\n"
+        "- CloudWatch monitorea recursos y aplicaciones.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "DNS, dominios, hostname, resolución de nombres o routing DNS = Route 53."
     )
 },
 
@@ -9329,10 +11023,41 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: AWS Certificate Manager."
+        "✅ Respuesta correcta: AWS Certificate Manager (ACM)\n\n"
+
+        "📖 ¿Qué es AWS Certificate Manager?\n"
+        "AWS Certificate Manager (ACM) permite aprovisionar, administrar "
+        "y renovar certificados SSL/TLS utilizados para proteger "
+        "sitios web, APIs y aplicaciones.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- Emisión de certificados administrados por AWS.\n"
+        "- Renovación automática.\n"
+        "- Integración con Application Load Balancer.\n"
+        "- Integración con CloudFront.\n"
+        "- Facilita la implementación de HTTPS.\n"
+        "- Reduce tareas administrativas relacionadas con certificados.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una empresa puede proteger una aplicación web con HTTPS "
+        "utilizando un certificado administrado automáticamente por ACM.\n\n"
+
+        "📖 Diferencia con otros servicios:\n"
+        "- ACM administra certificados SSL/TLS.\n"
+        "- KMS administra claves de cifrado.\n"
+        "- GuardDuty detecta amenazas.\n"
+        "- Inspector detecta vulnerabilidades.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- KMS administra claves criptográficas y cifrado.\n"
+        "- GuardDuty se utiliza para detección de amenazas.\n"
+        "- Inspector evalúa vulnerabilidades de seguridad.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "SSL, TLS, HTTPS o certificados digitales = AWS Certificate Manager.\n"
+        "Claves de cifrado = AWS KMS."
     )
 },
-
 {
     "nivel": "Dificil",
     "categoria": "Cloud Concepts",
@@ -9345,8 +11070,41 @@ preguntas_cloud_practitioner = [
     ],
     "correcta": 0,
     "explicacion": (
-        "✅ Respuesta correcta: Costos menores debido al uso agregado de millones de clientes.\n\n"
-        "📖 La economía de escala es uno de los beneficios fundamentales del modelo cloud."
+        "✅ Respuesta correcta: Costos menores debido al uso agregado de millones de clientes\n\n"
+
+        "📖 ¿Qué es la economía de escala en la nube?\n"
+        "La economía de escala es uno de los beneficios fundamentales del "
+        "cloud computing. AWS presta servicios a millones de clientes en "
+        "todo el mundo, lo que le permite distribuir costos operativos e "
+        "infraestructura entre una enorme base de usuarios.\n\n"
+
+        "📖 Conceptos importantes:\n"
+        "- AWS opera infraestructura a escala global.\n"
+        "- Los costos se distribuyen entre millones de clientes.\n"
+        "- Se reducen costos de adquisición y operación de hardware.\n"
+        "- Los clientes pagan solo por los recursos que utilizan.\n"
+        "- Permite acceder a tecnología empresarial sin grandes inversiones iniciales.\n\n"
+
+        "💡 Ejemplo real:\n"
+        "Una pequeña empresa puede ejecutar aplicaciones en la misma "
+        "infraestructura utilizada por grandes corporaciones sin tener "
+        "que construir ni mantener un centro de datos propio.\n\n"
+
+        "📖 ¿Por qué es importante?\n"
+        "Gracias a la economía de escala, AWS puede ofrecer servicios "
+        "más económicos, innovar rápidamente y trasladar parte de esos "
+        "ahorros a los clientes mediante reducciones de precios y modelos "
+        "de pago por uso.\n\n"
+
+        "❌ Por qué las otras respuestas son incorrectas:\n"
+        "- Comprar más hardware local generalmente aumenta los costos.\n"
+        "- Utilizar un único centro de datos no representa economía de escala.\n"
+        "- La economía de escala busca reducir costos operativos, no aumentarlos.\n\n"
+
+        "🎯 Tip de examen AWS:\n"
+        "Si la pregunta menciona reducción de costos gracias al uso "
+        "compartido de infraestructura por millones de clientes, "
+        "la respuesta normalmente será economía de escala."
     )
 },
 
@@ -9535,23 +11293,56 @@ def entrenamiento_cloud():
     lbl_pregunta.pack(pady=20)
 
     frame_opciones = ctk.CTkFrame(ventana)
+    
     frame_opciones.pack(
         fill="x",
         expand=True,
         padx=20,
         pady=10
     )
+    
+    # ==========================
+    # ÁREA DE EXPLICACIÓN CON SCROLL
+    # ==========================
+    
+    frame_resultado = ctk.CTkScrollableFrame(
+        master=ventana,
+        height=120
+    )
 
+    frame_resultado.pack(
+        fill="x",
+        expand=False,
+        padx=10,
+        pady=(15, 5)
+    )
+
+    lbl_estado = ctk.CTkLabel(
+        frame_resultado,
+        text="",
+        font=("Arial", 15, "bold")
+    )
+    lbl_estado.pack(pady=5)
+    
     lbl_resultado = ctk.CTkLabel(
-        ventana,
+        frame_resultado,
         text="",
         wraplength=800,
         justify="left",
+        anchor="w",
         font=("Arial", 13)
     )
-    lbl_resultado.pack(pady=15)
+    
+    lbl_resultado.pack(
+        fill="x",
+        padx=10,
+        pady=10
+    )
     
     def actualizar_wrap(event):
+
+        if event.widget != ventana:
+            return
 
         ancho = max(700, event.width - 120)
 
@@ -9585,54 +11376,39 @@ def entrenamiento_cloud():
         ventana,
         fg_color="transparent"
     )
-    frame_nav.pack(pady=10)
+    frame_nav.pack(
+        pady=(5, 15)
+    )
     
 
-    def mostrar_reporte():
+    def mostrar_reporte_en_pantalla():
 
-        reporte = ctk.CTkToplevel(ventana)
-        reporte.title("Reporte Completo")
-        reporte.geometry("1100x750")
+        for widget in frame_resultado.winfo_children():
+            widget.destroy()
 
-        # Fuerza que aparezca delante
-        reporte.transient(ventana)
-        reporte.lift()
-        reporte.focus_force()
-
-        reporte.attributes("-topmost", True)
-
-        reporte.after(
-            200,
-            lambda: reporte.attributes("-topmost", False)
-        )
-
-        titulo_reporte = ctk.CTkLabel(
-            reporte,
-            text="Reporte Completo Cloud Practitioner",
-            font=("Arial", 22, "bold")
-        )
-
-        titulo_reporte.pack(pady=10)
-
-        frame_scroll = ctk.CTkScrollableFrame(
-            reporte,
-            width=1000,
-            height=650
-        )
-
-        frame_scroll.pack(
-            fill="both",
-            expand=True,
-            padx=10,
-            pady=10
-        )
-        
         porcentaje = round(
             (correctas / len(preguntas_juego)) * 100
         )
 
+        resultado_final = (
+            "✅ APROBADO"
+            if porcentaje >= 70
+            else "❌ NO APROBADO"
+        )
+
         ctk.CTkLabel(
-            frame_scroll,
+            frame_resultado,
+            text=resultado_final,
+            font=("Arial", 20, "bold"),
+            text_color=(
+                "lightgreen"
+                if porcentaje >= 70
+                else "red"
+            )
+        ).pack(pady=10)
+
+        ctk.CTkLabel(
+            frame_resultado,
             text=(
                 f"✅ Correctas: {correctas}\n"
                 f"❌ Incorrectas: {incorrectas}\n"
@@ -9667,46 +11443,67 @@ def entrenamiento_cloud():
                 else "No respondida"
             )
 
+            # Título de la pregunta
+            ctk.CTkLabel(
+                frame_resultado,
+                text=f"Pregunta {i+1}",
+                font=("Arial", 15, "bold"),
+                text_color="white"
+            ).pack(
+                anchor="w",
+                padx=10,
+                pady=(10, 0)
+            )
+
+            # Estado en color
+            ctk.CTkLabel(
+                frame_resultado,
+                text=estado,
+                font=("Arial", 15, "bold"),
+                text_color=color
+            ).pack(
+                anchor="w",
+                padx=10,
+                pady=(0, 10)
+            )
+
+            # Resto de la información en blanco
             texto = f"""
-            Pregunta {i+1}
+    Nivel:
+    {pregunta['nivel']}
 
-            {estado}
+    Categoría:
+    {pregunta['categoria']}
 
-            Nivel:
-            {pregunta['nivel']}
+    Pregunta:
+    {pregunta['pregunta']}
 
-            Categoría:
-            {pregunta['categoria']}
+    Tu respuesta:
+    {respuesta_texto}
 
-            Pregunta:
-            {pregunta['pregunta']}
+    Respuesta correcta:
+    {pregunta['opciones'][correcta]}
 
-            Tu respuesta:
-            {respuesta_texto}
-
-            Respuesta correcta:
-            {pregunta['opciones'][correcta]}
-
-            Explicación:
-            {pregunta['explicacion']}
-            """
+    Explicación:
+    {pregunta['explicacion']}
+    """
 
             ctk.CTkLabel(
-                frame_scroll,
+                frame_resultado,
                 text=texto,
                 wraplength=950,
                 justify="left",
                 anchor="w",
-                text_color=color,
+                text_color="white",
                 font=("Arial", 13)
             ).pack(
                 fill="x",
                 padx=10,
-                pady=10
+                pady=5
             )
 
             ctk.CTkFrame(
-                frame_scroll,
+                frame_resultado,
                 height=2
             ).pack(
                 fill="x",
@@ -9763,6 +11560,7 @@ def entrenamiento_cloud():
                     fg_color="red"
                 )
 
+        lbl_estado.configure(text="")
         lbl_resultado.configure(text="")
 
         if respuesta_usuario is not None:
@@ -9770,26 +11568,39 @@ def entrenamiento_cloud():
             correcta = pregunta["correcta"]
 
             if respuesta_usuario == correcta:
+            
+                lbl_estado.configure(
+                    text="✅ Correcto",
+                    text_color="lightgreen"
+                )
 
                 lbl_resultado.configure(
                     text=
-                    f"✅ Correcto\n\n"
                     f"Tu respuesta: {pregunta['opciones'][respuesta_usuario]}\n\n"
                     f"{pregunta['explicacion']}",
-                    text_color="lightgreen"
+                    text_color="white"
                 )
 
             else:
 
+                lbl_estado.configure(
+                    text="❌ Incorrecto",
+                    text_color="red"
+                )
+
                 lbl_resultado.configure(
                     text=
-                    f"❌ Incorrecto\n\n"
                     f"Tu respuesta: {pregunta['opciones'][respuesta_usuario]}\n\n"
                     f"Respuesta correcta: {pregunta['opciones'][correcta]}\n\n"
                     f"{pregunta['explicacion']}",
-                    text_color="#FF6666"
+                    text_color="white"
                 )
-
+    
+        try:
+            frame_resultado._parent_canvas.yview_moveto(0)
+        except Exception:
+            pass
+    
     def validar(respuesta):
 
         nonlocal correctas
@@ -9817,11 +11628,14 @@ def entrenamiento_cloud():
                 fg_color="green"
             )
 
-            lbl_resultado.configure(
-                text=
-                f"✅ Correcto\n\n"
-                f"{pregunta['explicacion']}",
+            lbl_estado.configure(
+                text="✅ Correcto",
                 text_color="lightgreen"
+            )
+
+            lbl_resultado.configure(
+                text=pregunta['explicacion'],
+                text_color="white"
             )
 
         else:
@@ -9838,13 +11652,17 @@ def entrenamiento_cloud():
                 fg_color="red"
             )
 
+            lbl_estado.configure(
+                text="❌ Incorrecto",
+                text_color="red"
+            )
+
             lbl_resultado.configure(
                 text=
-                f"❌ Incorrecto\n\n"
                 f"Tu respuesta: {pregunta['opciones'][respuesta]}\n\n"
                 f"Respuesta correcta: {pregunta['opciones'][correcta]}\n\n"
                 f"{pregunta['explicacion']}",
-                text_color="#FF6666"
+                text_color="white"
             )
 
     def mostrar_resumen():
@@ -9978,157 +11796,60 @@ def entrenamiento_cloud():
 
         nonlocal indice_actual
 
-        if indice_actual < len(preguntas_juego) - 1:
+        # Buscar la siguiente pendiente
+        for i in range(indice_actual + 1, len(preguntas_juego)):
 
-            indice_actual += 1
-            mostrar_pregunta()
+            if respuestas_usuario[i] is None:
 
-        else:
-            
-            if None in respuestas_usuario:
-            
-                indice_actual = respuestas_usuario.index(None)
-
-                pendientes = []
-
-                for i, respuesta in enumerate(respuestas_usuario):
-                
-                    if respuesta is None:
-                        pendientes.append(str(i + 1))
-
-                messagebox.showwarning(
-                    "Preguntas pendientes",
-                    "No puedes finalizar el examen.\n\n"
-                    "Preguntas pendientes:\n\n"
-                    + ", ".join(pendientes[:15])
-                )
-
+                indice_actual = i
                 mostrar_pregunta()
-
                 return
 
-            porcentaje = round(
-                (correctas / len(preguntas_juego)) * 100
+        # Si aún hay pendientes, mostrar advertencia
+        if None in respuestas_usuario:
+
+            pendientes = []
+
+            for i, respuesta in enumerate(respuestas_usuario):
+
+                if respuesta is None:
+                    pendientes.append(str(i + 1))
+
+            indice_actual = respuestas_usuario.index(None)
+
+            messagebox.showwarning(
+                "Preguntas pendientes",
+                "No puedes finalizar el examen.\n\n"
+                "Preguntas pendientes:\n\n"
+                + ", ".join(pendientes[:15])
             )
 
-            for boton in botones:
-                boton.destroy()
+            mostrar_pregunta()
+            return
 
-            btn_anterior.destroy()
-            btn_siguiente.destroy()
-            btn_resumen.destroy()
+        # Si no hay pendientes, finalizar examen
+        porcentaje = round(
+            (correctas / len(preguntas_juego)) * 100
+        )
 
-            lbl_contador.configure(
-                text="EXAMEN FINALIZADO"
+        lbl_contador.configure(
+            text="EXAMEN FINALIZADO"
+        )
+
+        lbl_pregunta.configure(
+            text=(
+                f"✅ Correctas: {correctas}\n"
+                f"❌ Incorrectas: {incorrectas}\n\n"
+                f"📊 Porcentaje: {porcentaje}%"
             )
+        )
 
+        frame_opciones.pack_forget()
+        frame_nav.pack_forget()
 
+        frame_resultado.configure(height=400)
 
-
-            estadisticas_categoria = {}
-
-            for i, pregunta in enumerate(preguntas_juego):
-            
-                categoria = pregunta["categoria"]
-
-                if categoria not in estadisticas_categoria:
-                
-                    estadisticas_categoria[categoria] = {
-                        "correctas": 0,
-                        "incorrectas": 0
-                    }
-
-                if respuestas_usuario[i] == pregunta["correcta"]:
-                
-                    estadisticas_categoria[categoria]["correctas"] += 1
-
-                else:
-                
-                    estadisticas_categoria[categoria]["incorrectas"] += 1
-
-
-            # ← AQUÍ TERMINA EL PRIMER FOR
-
-            texto_categorias = ""
-
-            temas_reforzar = ""
-            temas_dominados = ""
-
-            for categoria, datos in estadisticas_categoria.items():
-            
-                total = (
-                    datos["correctas"]
-                    + datos["incorrectas"]
-                )
-
-                porcentaje_categoria = round(
-                    (datos["correctas"] / total) * 100
-                )
-
-                if porcentaje_categoria < 80:
-                
-                    temas_reforzar += (
-                        f"\n{categoria} ...... "
-                        f"{porcentaje_categoria}%"
-                    )
-
-                else:
-                
-                    temas_dominados += (
-                        f"\n{categoria} ...... "
-                        f"{porcentaje_categoria}%"
-                    )
-
-            texto_categorias = (
-                "\n\n⚠ Temas a reforzar\n"
-                + (
-                    temas_reforzar
-                    if temas_reforzar
-                    else "\nNinguno"
-                )
-                +
-                "\n\n✅ Temas dominados\n"
-                + (
-                    temas_dominados
-                    if temas_dominados
-                    else "\nNinguno"
-                )
-            )
-        
-        
-            lbl_pregunta.configure(
-                text=
-                f"Correctas: {correctas}\n"
-                f"Incorrectas: {incorrectas}\n\n"
-                f"Porcentaje: {porcentaje}%"
-            )
-            
-            lbl_resultado.configure(
-                text=texto_categorias,
-                text_color="white"
-            )
-
-            if porcentaje >= 70:
-
-                lbl_resultado.configure(
-                    text="✅ APROBADO",
-                    text_color="lightgreen"
-                )
-
-            else:
-
-                lbl_resultado.configure(
-                    text="❌ NO APROBADO",
-                    text_color="red"
-                )
-
-            btn_reporte = ctk.CTkButton(
-                ventana,
-                text="📋 Ver Reporte Completo",
-                command=mostrar_reporte
-            )
-
-            btn_reporte.pack(pady=15)
+        mostrar_reporte_en_pantalla()
 
     def anterior():
 
@@ -10747,12 +12468,13 @@ btn_ent1.pack(side=tk.LEFT, padx=2)
 btn_crqs = ctk.CTkButton(
     frame_entregas,
     text="CRQs",
-#    state="disabled",
+    #state="disabled",
     command=entrega2,
     height=BUTTON_HEIGHT,
     width=55,
     corner_radius=10,
     font=("Arial", 11, "bold")
+    #text_color_disabled="red" # Texto rojo cuando está deshabilitado
 )
 btn_crqs.pack(side=tk.LEFT, padx=2)
 
