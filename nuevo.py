@@ -130,7 +130,7 @@ def mostrar_ventana_carga():
 
 
     # Versión en la esquina superior derecha
-    label_version = ctk.CTkLabel(ventana_carga, text="v9.8", font=("Comic Sans MS", 12))
+    label_version = ctk.CTkLabel(ventana_carga, text="v9.5", font=("Comic Sans MS", 12))
     label_version.place(relx=0.95, rely=0.05, anchor="ne")
         # Imagen/logo
 
@@ -1966,7 +1966,7 @@ def consultar_helix():
 
 
         fecha_inicio = (
-            datetime.now() - timedelta(days=45)
+            datetime.now() - timedelta(days=30)
         ).strftime("%Y-%m-%dT00:00:00")
 
         texto.insert(
@@ -12037,12 +12037,14 @@ btn_nuestros.bind("<Leave>", on_leave)
 # Botón GAME
 btn_game = ctk.CTkButton(
     subframe_botones_contactos,
+    #state="disabled",
     text="GAME",
     command=game,
     width=9,
     font=("Arial", 11, "bold"),
     height=BUTTON_HEIGHT,
     corner_radius=10
+    #text_color_disabled="red" # Texto rojo cuando está deshabilitado
 )
 
 btn_game.pack(side=tk.LEFT, padx=5)
@@ -12349,10 +12351,10 @@ def imagen_clicada(event):
         ("MAG NUBE", "https://mag.apps.bancolombia.com/admin", "#54ADA2"),
         ("DYNATRACE K8s EKS NODE", "https://lqy04258.apps.dynatrace.com/ui/apps/dynatrace.dashboards/dashboard/8e44de1b-bff6-48d6-af5b-f0dab16acc94", "#84b6f4"),
         ("SPOT IO", "https://console.spotinst.com/spt/auth/signIn", "#84b6f4"),
-        ("TURNOS", "https://bancolombia.sharepoint.com/:x:/r/teams/Cygnus-AWS/_layouts/15/Doc.aspx?sourcedoc=%7B6296F025-6862-40E7-9F15-B3A957E83C53%7D&file=Turnos%20Cygnus%202025.xlsx&action=default&mobileredirect=true", "#CCB363"),
+        ("TURNOS", "https://bancolombia.sharepoint.com/teams/Cygnus-AWS/Documentos%20compartidos/Forms/AllItems.aspx?csf=1&web=1&e=0CiWSA&cid=964ed0f6%2D600b%2D4cda%2D896b%2D902ce98784da&FolderCTID=0x012000E06B9948C00B8742B531A96F41506162&id=%2Fteams%2FCygnus%2DAWS%2FDocumentos%20compartidos%2FGeneral%2FTURNOS%20CYGNUS%20COES", "#CCB363"),
         ("VACACIONES", "https://bancolombia.sharepoint.com/:x:/r/teams/PlataformasyDisponibilidaddeTI/_layouts/15/Doc.aspx?sourcedoc=%7B3D2AC0FD-DEAD-4AF7-B354-6775428DF4DB%7D&file=Vacaciones%20CYGNUS.xlsx&action=default&mobileredirect=true", "#CCB363"),
         ("PROGRAMACIÓN HAPPY FRIDAY", "https://bancolombia.sharepoint.com/:x:/r/teams/Cygnus-AWS/_layouts/15/Doc.aspx?sourcedoc=%7B7B333C20-3584-4D0B-ACFA-00CDB1263EBE%7D&file=HAPPY%20FRIDAY%20Y%20CUMPLEA%C3%91OS%20CYGNUS.xlsx&action=default&mobileredirect=true", "#CCB363"),
-        ("REPORTE HAPPY", "https://bancolombia.sharepoint.com.mcas.ms/sites/co-vgh/SitePages/mis-beneficios-a-tiempo.aspx", "#CCB363"),
+        ("REPORTE HAPPY", "https://apps.powerapps.com/play/e/e2864d3e-473f-ef21-bdf1-87b70018b410/a/baa91c99-e5f2-4fe8-b992-d73a711c5c27?tenantId=b5e244bd-c492-495b-8b10-61bfd453e423&hint=4820c4ac-05e5-43c2-84c4-ab71e9346505&sourcetime=1792161875177", "#CCB363"),
         ("CARPETA CYGNUS ONE DRIVE", "https://bancolombia.sharepoint.com/teams/PlataformasyDisponibilidaddeTI/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fteams%2FPlataformasyDisponibilidaddeTI%2FDocumentos%20compartidos%2FGeneral%2F02%2E%20Areas%2FIntegrada%C2%A0Operaci%C3%B3n%20TI%202&viewid=57766697%2D4feb%2D4155%2Daa50%2D7e170cf7663f&csf=1&web=1&e=EkAc8b&FolderCTID=0x0120005E9D7AC01B2F224C9592BE475FCCCF12", "#CCB363"),
         ("CONECTADOS", "https://performancemanager8.successfactors.com/sf/start?_s.crb=aXY4tvGvZ%252bhWEJ65r%252bfyKs1XnEaUsD71QXK3e6RrN%252f8%253d", "#CCB363"),
         ("DIRECTORIO ACTIVO GRUPOS", "https://apps.powerapps.com/play/e/6bdfe354-f250-e0e7-941d-103fc5c5001d/a/903ea87a-6b3a-4311-b962-f96b75e674d6?tenantId=b5e244bd-c492-495b-8b10-61bfd453e423&hint=8bd66a5b-a6b7-43c4-8bdb-7d71972150ca&sourcetime=1757015480085&source=teamsLinkUnfurling", "#B85CCF"),
@@ -12457,24 +12459,26 @@ frame_entregas.pack(pady=(5, 10))
 btn_ent1 = ctk.CTkButton(
     frame_entregas,
     text="ENT1",
+##state="disabled",#
     command=ent1,
     height=BUTTON_HEIGHT,
     width=55,
     corner_radius=10,
-    font=("Arial", 11, "bold")
+    font=("Arial", 11, "bold"),
+    text_color_disabled="red" # Texto rojo cuando está deshabilitado
 )
 btn_ent1.pack(side=tk.LEFT, padx=2)
 
 btn_crqs = ctk.CTkButton(
     frame_entregas,
     text="CRQs",
-    #state="disabled",
+##state="disabled",##
     command=entrega2,
     height=BUTTON_HEIGHT,
     width=55,
     corner_radius=10,
-    font=("Arial", 11, "bold")
-    #text_color_disabled="red" # Texto rojo cuando está deshabilitado
+    font=("Arial", 11, "bold"),
+    text_color_disabled="red" # Texto rojo cuando está deshabilitado
 )
 btn_crqs.pack(side=tk.LEFT, padx=2)
 
